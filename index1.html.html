@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Tin Học 12 - Cuối Học Kỳ I | THPT Hàn Thuyên</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Đáp án đúng: bắt buộc tô đậm và gạch chân rõ ràng */
+    .correct-answer-highlight {
+      font-weight: 700 !important;
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Định dạng code snippet trong câu hỏi & đáp án */
+    pre.code-block {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #1e293b;
+    }
+    code.inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.85em;
+    }
+
+    /* Tùy chỉnh thanh cuộn */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Hiệu ứng nổi bật khi cuộn tới câu */
+    @keyframes flashCard {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.15); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .flash-highlight {
+      animation: flashCard 1.1s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER CỐ ĐỊNH -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo & Tiêu đề -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i class="fa-solid fa-laptop-code text-base sm:text-lg"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+            Tin học 12 - Cuối Học Kỳ I
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+            THPT Hàn Thuyên • Ôn tập 4MCQ &amp; Đúng/Sai
+          </p>
+        </div>
+      </div>
+
+      <!-- Chuyển chế độ & Đồng hồ thi thử -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Toggle Practice / Exam -->
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="btnModePractice" onclick="setMode('practice')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-brand-700 shadow-sm">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Luyện tập</span>
+          </button>
+          <button id="btnModeExam" onclick="setMode('exam')" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+            <i class="fa-solid fa-stopwatch"></i>
+            <span>Thi thử</span>
+          </button>
+        </div>
+
+        <!-- Đồng hồ khi ở Exam Mode -->
+        <div id="examTimerBar" class="hidden items-center gap-2 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-xl">
+          <i class="fa-regular fa-clock text-amber-600 text-sm"></i>
+          <span id="timerDisplay" class="font-mono font-bold text-sm text-amber-800">45:00</span>
+          <button id="btnExamSubmitTop" onclick="submitExam()" class="ml-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-2.5 py-1 rounded-lg transition shadow-sm">
+            Nộp bài
+          </button>
+        </div>
+
+        <!-- Nút mở bảng Quản lý câu hỏi -->
+        <button onclick="openManagerModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-table-list"></i>
+          <span class="hidden sm:inline">Quản lý câu hỏi</span>
+          <span class="sm:hidden">Quản lý</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH CÔNG CỤ LỌC, TÌM KIẾM, ĐẢO ĐỀ & ẨN TAG -->
+  <section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <!-- Dòng 1: Chọn phần & Tìm kiếm -->
+      <div class="flex flex-col md:flex-row md:items-center gap-2.5 justify-between">
+        <!-- Phân chia phần (Tất cả / 4MCQ / TF) -->
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start overflow-x-auto max-w-full">
+          <button onclick="setPartFilter('all')" id="partBtnAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-brand-600 text-white shadow-sm">
+            Tất cả (<span id="countAll">99</span>)
+          </button>
+          <button onclick="setPartFilter('mcq')" id="partBtnMcq" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+            Phần 1: 4MCQ (<span id="countMcq">77</span>)
+          </button>
+          <button onclick="setPartFilter('tf')" id="partBtnTf" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+            Phần 2: Đúng/Sai (<span id="countTf">22</span>)
+          </button>
+        </div>
+
+        <!-- Ô tìm kiếm theo từ khóa -->
+        <div class="relative w-full md:w-80 lg:w-96">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="searchInput" type="text" oninput="applyFilters()" placeholder="Tìm câu hỏi, code HTML/CSS, đáp án..." class="w-full pl-8 pr-8 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition" />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dòng 2: Lọc bài học + Nút chức năng -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <select id="lessonSelect" onchange="applyFilters()" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500">
+            <option value="all">Tất cả bài học</option>
+            <option value="Bài 10">Bài 10: Tạo liên kết</option>
+            <option value="Bài 11">Bài 11: Đa phương tiện &amp; iframe</option>
+            <option value="Bài 12">Bài 12: Biểu mẫu</option>
+            <option value="Bài 13">Bài 13: Khái niệm, vai trò CSS</option>
+            <option value="Bài 14">Bài 14: Định dạng văn bản CSS</option>
+            <option value="Bài 15">Bài 15: Màu chữ và nền</option>
+            <option value="Bài 16">Bài 16: Định dạng khung</option>
+            <option value="Phần 2: Đúng/Sai">Phần 2: Đúng/Sai (Tổng hợp)</option>
+          </select>
+
+          <select id="examDurationSelect" onchange="updateExamDuration()" class="hidden text-xs sm:text-sm font-medium bg-amber-50 border border-amber-300 rounded-xl px-3 py-1.5 text-amber-800 focus:outline-none">
+            <option value="15">15 phút</option>
+            <option value="30">30 phút</option>
+            <option value="45" selected>45 phút</option>
+            <option value="60">60 phút</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button onclick="shuffleQuestionsAndOptions()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>Đảo đề &amp; Đáp án</span>
+          </button>
+
+          <button onclick="resetOrderAndProgress()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1.5" title="Khôi phục thứ tự gốc">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden sm:inline">Gốc / Làm lại</span>
+          </button>
+
+          <button id="btnToggleTags" onclick="toggleTags()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-tag"></i>
+            <span id="toggleTagsText">Ẩn Tag</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KHU VỰC KẾT QUẢ THI THỬ (HIỆN KHI ĐÃ NỘP BÀI) -->
+  <div id="examResultBanner" class="hidden max-w-7xl mx-auto w-full px-3 sm:px-6 pt-4">
+    <div class="bg-gradient-to-r from-brand-700 to-indigo-700 text-white rounded-2xl p-4 sm:p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-1.5 bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-2">
+          <i class="fa-solid fa-award"></i> KẾT QUẢ THI THỬ
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">
+          Tổng điểm: <span id="resTotalScore" class="text-amber-300">0.00</span> / 10
+        </h2>
+        <p class="text-xs sm:text-sm text-blue-100 mt-1" id="resSummaryText">
+          Bạn đã hoàn thành bài thi. Xem lại đáp án gạch chân/tô đậm và giải thích chi tiết bên dưới.
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+          <div class="text-[11px] text-blue-100">4MCQ (thang 5)</div>
+          <div class="text-base sm:text-lg font-bold" id="resMcqScore">0.00</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+          <div class="text-[11px] text-blue-100">Đúng/Sai (thang 5)</div>
+          <div class="text-base sm:text-lg font-bold" id="resTfScore">0.00</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2">
+          <div class="text-[11px] text-blue-100">Thời gian làm</div>
+          <div class="text-base sm:text-lg font-bold" id="resTimeUsed">00:00</div>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="retakeExam()" class="bg-white text-brand-700 hover:bg-blue-50 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow transition">
+          <i class="fa-solid fa-rotate-right mr-1"></i> Thi lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CHÍNH: DANH SÁCH CÂU HỎI + SIDEBAR QUẢN LÝ -->
+  <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+    <!-- CỘT CÂU HỎI (9/12 trên PC) -->
+    <div class="lg:col-span-9 space-y-4">
+      <!-- Thống kê nhanh trên đầu -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+          <div>
+            <span class="text-slate-500">Hiển thị:</span>
+            <strong id="statShowing" class="text-slate-900">0</strong> câu
+          </div>
+          <div>
+            <span class="text-slate-500">Đã làm:</span>
+            <strong id="statDone" class="text-brand-700">0</strong>
+          </div>
+          <div id="statCorrectWrap">
+            <span class="text-slate-500">Đúng:</span>
+            <strong id="statCorrect" class="text-emerald-600">0</strong>
+          </div>
+          <div id="statWrongWrap">
+            <span class="text-slate-500">Sai:</span>
+            <strong id="statWrong" class="text-rose-600">0</strong>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-48">
+          <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-brand-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="progressPercent" class="text-xs font-bold text-slate-600 w-9 text-right">0%</span>
+        </div>
+      </div>
+
+      <!-- Container render các câu hỏi -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Nút nộp bài cuối trang khi ở Exam mode -->
+      <div id="examSubmitBottomWrap" class="hidden pt-2 pb-6">
+        <button onclick="submitExam()" class="w-full py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Nộp bài &amp; Chấm điểm ngay</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR BẢNG QUẢN LÝ CÂU HỎI (PC) -->
+    <aside class="hidden lg:block lg:col-span-3">
+      <div class="sticky top-20 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+            <i class="fa-solid fa-grip text-brand-600"></i>
+            Bảng câu hỏi
+          </h3>
+          <span id="navBadgeCount" class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+        </div>
+
+        <!-- Chú thích màu -->
+        <div class="grid grid-cols-2 gap-1.5 text-[11px] text-slate-600 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-400"></span> Đang làm (TF)</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</div>
+          <div class="flex items-center gap-1.5 col-span-2"><span class="w-3 h-3 rounded bg-brand-600"></span> Đã chọn (Thi thử)</div>
+        </div>
+
+        <!-- Danh sách nút số câu -->
+        <div id="navigatorDesktop" class="space-y-4"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- NÚT NỔI MỞ BẢNG CÂU HỎI TRÊN MOBILE -->
+  <button onclick="openMobileDrawer()" class="lg:hidden fixed bottom-5 right-4 z-30 bg-brand-600 hover:bg-brand-700 text-white px-4 py-3 rounded-full shadow-xl flex items-center gap-2 font-semibold text-xs border border-white/20">
+    <i class="fa-solid fa-grip"></i>
+    <span>Bảng câu hỏi</span>
+  </button>
+
+  <!-- DRAWER BẢNG CÂU HỎI MOBILE -->
+  <div id="mobileDrawerOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs lg:hidden" onclick="closeMobileDrawer(event)">
+    <div class="absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl p-4 max-h-[80vh] overflow-y-auto shadow-2xl" onclick="event.stopPropagation()">
+      <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+          <i class="fa-solid fa-grip text-brand-600"></i> Bảng câu hỏi
+        </h3>
+        <button onclick="closeMobileDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 text-[11px] text-slate-600 mb-3 pb-2 border-b border-slate-100">
+        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</div>
+        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-100 border border-amber-400"></span> Đang làm</div>
+        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Đúng</div>
+        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span> Sai</div>
+        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-brand-600"></span> Đã chọn</div>
+      </div>
+      <div id="navigatorMobile" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- MODAL QUẢN LÝ CÂU HỎI (BẢNG DANH SÁCH + THÊM / XÓA) -->
+  <div id="managerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Header modal -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h2 class="font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-table-list text-brand-600"></i>
+            Quản lý ngân hàng câu hỏi
+          </h2>
+          <p class="text-xs text-slate-500">Xem nhanh đáp án gạch chân/tô đậm, tìm kiếm, thêm mới hoặc xóa câu hỏi (tự động lưu localStorage)</p>
+        </div>
+        <button onclick="closeManagerModal()" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Thanh tìm kiếm & nút Thêm -->
+      <div class="px-4 sm:px-6 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <input id="mgrSearch" type="text" oninput="renderManagerTable()" placeholder="Tìm trong bảng quản lý..." class="text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 w-full sm:w-64 focus:outline-none focus:border-brand-500" />
+          <select id="mgrLessonFilter" onchange="renderManagerTable()" class="text-xs sm:text-sm px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50">
+            <option value="all">Tất cả bài</option>
+            <option value="Bài 10">Bài 10</option>
+            <option value="Bài 11">Bài 11</option>
+            <option value="Bài 12">Bài 12</option>
+            <option value="Bài 13">Bài 13</option>
+            <option value="Bài 14">Bài 14</option>
+            <option value="Bài 15">Bài 15</option>
+            <option value="Bài 16">Bài 16</option>
+            <option value="Phần 2: Đúng/Sai">Phần 2: Đúng/Sai</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAddForm()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i> Thêm câu 4MCQ
+          </button>
+          <button onclick="restoreDefaultBank()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            Khôi phục gốc
+          </button>
+        </div>
+      </div>
+
+      <!-- Form thêm câu hỏi mới -->
+      <div id="addQuestionForm" class="hidden px-4 sm:px-6 py-4 bg-blue-50/70 border-b border-blue-200 space-y-3">
+        <h4 class="font-bold text-sm text-brand-800">Thêm câu hỏi 4MCQ mới</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <select id="newLesson" class="text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <option value="Bài 10">Bài 10</option>
+            <option value="Bài 11">Bài 11</option>
+            <option value="Bài 12">Bài 12</option>
+            <option value="Bài 13">Bài 13</option>
+            <option value="Bài 14">Bài 14</option>
+            <option value="Bài 15">Bài 15</option>
+            <option value="Bài 16">Bài 16</option>
+          </select>
+          <select id="newLevel" class="text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <option value="Nhận biết">Nhận biết</option>
+            <option value="Thông hiểu">Thông hiểu</option>
+            <option value="Vận dụng">Vận dụng</option>
+          </select>
+          <select id="newCorrect" class="text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white">
+            <option value="0">Đáp án đúng: A</option>
+            <option value="1">Đáp án đúng: B</option>
+            <option value="2">Đáp án đúng: C</option>
+            <option value="3">Đáp án đúng: D</option>
+          </select>
+        </div>
+        <textarea id="newQText" rows="2" placeholder="Nhập nội dung câu hỏi..." class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 bg-white"></textarea>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="newOpt0" type="text" placeholder="Đáp án A" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+          <input id="newOpt1" type="text" placeholder="Đáp án B" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+          <input id="newOpt2" type="text" placeholder="Đáp án C" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+          <input id="newOpt3" type="text" placeholder="Đáp án D" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+        </div>
+        <input id="newExp" type="text" placeholder="Giải thích ngắn gọn..." class="w-full text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white" />
+        <div class="flex justify-end gap-2">
+          <button onclick="toggleAddForm()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700">Hủy</button>
+          <button onclick="saveNewQuestion()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Lưu câu hỏi</button>
+        </div>
+      </div>
+
+      <!-- Bảng danh sách -->
+      <div class="flex-1 overflow-auto p-3 sm:p-5">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-100 text-slate-700 sticky top-0">
+            <tr>
+              <th class="p-2.5 border-b font-semibold w-12">ID</th>
+              <th class="p-2.5 border-b font-semibold w-28">Bài / Mức</th>
+              <th class="p-2.5 border-b font-semibold">Câu hỏi &amp; Đáp án đúng (tô đậm / gạch chân)</th>
+              <th class="p-2.5 border-b font-semibold w-16 text-center">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="managerTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO (THAY THẾ ALERT) -->
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div id="toastContent" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2">
+      <i class="fa-solid fa-circle-info text-brand-400"></i>
+      <span id="toastMsg">Thông báo</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-4 text-center text-xs text-slate-500">
+    Ôn tập Tin học 12 - Cuối Học Kỳ I • Trường THPT Hàn Thuyên • Lưu tiến độ tự động trên trình duyệt
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG CÂU HỎI GỐC (77 CÂU 4MCQ + 22 CÂU ĐÚNG/SAI)
+    // =========================================================================
+    const DEFAULT_QUESTIONS = [
+      // --- BÀI 10: TẠO LIÊN KẾT (1-7) ---
+      {
+        id: 1, part: 'mcq', lesson: 'Bài 10', level: 'Vận dụng',
+        question: 'Lan sử dụng mã HTML nào sau đây để chèn một liên kết trên trang web cá nhân sao cho khi người dùng nhấp vào, trang liên kết sẽ mở ra trong một tab mới của trình duyệt?',
+        options: [
+          '<a href="https://info.com">Trang của tôi</a>',
+          '<a href="https://info.com" target="_self">Trang của tôi</a>',
+          '<a href="https://info.com" target="_blank">Trang của tôi</a>',
+          '<a src="https://info.com" target="_blank">Trang của tôi</a>'
+        ],
+        answer: 2,
+        explanation: 'Thuộc tính target="_blank" mở liên kết trong tab/cửa sổ mới; thẻ <a> dùng thuộc tính href.'
+      },
+      {
+        id: 2, part: 'mcq', lesson: 'Bài 10', level: 'Thông hiểu',
+        question: 'Trong HTML, để tạo liên kết nội bộ đến một phần tử có id là "footer", cú pháp nào sau đây là đúng?',
+        options: [
+          '<a href="#footer">Go to Footer</a>',
+          '<a id="footer">Go to Footer</a>',
+          '<a href="footer">Go to Footer</a>',
+          '<a link="footer">Go to Footer</a>'
+        ],
+        answer: 0,
+        explanation: 'Liên kết đến phần tử có id trong cùng trang dùng cú pháp href="#ten_id".'
+      },
+      {
+        id: 3, part: 'mcq', lesson: 'Bài 10', level: 'Nhận biết',
+        question: 'Thẻ nào trong HTML được dùng để tạo liên kết?',
+        options: ['<b>', '<i>', '<a>', '<l>'],
+        answer: 2,
+        explanation: 'Thẻ <a> (anchor) dùng để tạo siêu liên kết.'
+      },
+      {
+        id: 4, part: 'mcq', lesson: 'Bài 10', level: 'Thông hiểu',
+        question: 'Trường hợp liên kết nào sau đây là liên kết ngoài?',
+        options: [
+          'Liên kết từ một trang web tới một trang web khác trên Internet.',
+          'Liên kết tới trang web thuộc thư mục khác, dưới hai (hay nhiều) cấp.',
+          'Liên kết tới vị trí khác trong cùng trang web.',
+          'Liên kết tới trang web cùng thư mục.'
+        ],
+        answer: 0,
+        explanation: 'Liên kết ngoài trỏ tới một trang web/tài nguyên khác trên Internet.'
+      },
+      {
+        id: 5, part: 'mcq', lesson: 'Bài 10', level: 'Thông hiểu',
+        question: 'Phát biểu nào sau đây đúng?',
+        options: [
+          'Liên kết ngoài sử dụng đường dẫn tương đối.',
+          'Thuộc tính id được gọi là mã định danh.',
+          'Khi sử dụng liên kết trên mạng Internet (mà tài liệu không nằm trên máy chủ của mình), em cần phải sử dụng đường dẫn tương đối.',
+          'Liên kết trong sử dụng đường dẫn tuyệt đối.'
+        ],
+        answer: 1,
+        explanation: 'Thuộc tính id là mã định danh duy nhất cho một phần tử HTML.'
+      },
+      {
+        id: 6, part: 'mcq', lesson: 'Bài 10', level: 'Vận dụng',
+        question: 'Đoạn mã HTML dùng để tạo liên kết từ trang homepage.html tới trang product.html trong thư mục project là câu lệnh nào?',
+        options: [
+          '<a href="project/homepage.html">Product List</a>',
+          '<a url="project/product">Product List</a>',
+          '<a link="project/product.html">Product List</a>',
+          '<a href="project/product.html">Product List</a>'
+        ],
+        answer: 3,
+        explanation: 'Đường dẫn tương đối tới tệp product.html trong thư mục con project là project/product.html với thuộc tính href.'
+      },
+      {
+        id: 7, part: 'mcq', lesson: 'Bài 10', level: 'Vận dụng',
+        question: 'Em cần viết đoạn mã HTML như thế nào để tạo đường liên kết từ hình ảnh tháp Eiffel được lưu trong tệp có đường dẫn images/eiffel.jpg tới trang info.html?',
+        options: [
+          '<a href="info.html" src="images/eiffel.jpg"></a>',
+          '<img src="images/eiffel.jpg"><a href="info.html"></a>',
+          '<a href="info.html"><img src="images/eiffel.jpg"></a>',
+          '<a href="info.html"><img href="images/eiffel.jpg"></a>'
+        ],
+        answer: 2,
+        explanation: 'Đặt thẻ <img src="..."> lồng bên trong cặp thẻ <a href="...">...</a>.'
+      },
+
+      // --- BÀI 11: ĐA PHƯƠNG TIỆN & KHUNG NỘI TUYẾN (8-14) ---
+      {
+        id: 8, part: 'mcq', lesson: 'Bài 11', level: 'Vận dụng',
+        question: 'Nhúng một hình ảnh vào trang web bằng thẻ <img>, để hiển thị một đoạn văn bản "Logo công ty" thay thế cho hình ảnh bị lỗi. Thuộc tính nào đúng?',
+        options: ['alt="Logo công ty"', 'href="Logo công ty"', 'src="Logo công ty"', 'title="Logo công ty"'],
+        answer: 0,
+        explanation: 'Thuộc tính alt chứa văn bản thay thế khi ảnh không thể hiển thị.'
+      },
+      {
+        id: 9, part: 'mcq', lesson: 'Bài 11', level: 'Vận dụng',
+        question: 'Đoạn mã HTML nào sau đây phù hợp để chèn tệp ảnh mon_ngon.jpg vào một trang web?',
+        options: [
+          '<img url="mon_ngon.jpg" alt="Mô tả ảnh">',
+          '<image src="mon_ngon.jpg" alt="Mô tả ảnh">',
+          '<image link="mon_ngon.jpg" alt="Món ngon nhất">',
+          '<img src="mon_ngon.jpg" alt="Món ngon nhất">'
+        ],
+        answer: 3,
+        explanation: 'Thẻ chèn ảnh là <img> và thuộc tính chỉ đường dẫn là src.'
+      },
+      {
+        id: 10, part: 'mcq', lesson: 'Bài 11', level: 'Nhận biết',
+        question: 'Thuộc tính nào bắt buộc phải có trong thẻ <img> để hình hiển thị?',
+        options: ['width', 'alt', 'src', 'title'],
+        answer: 2,
+        explanation: 'src xác định đường dẫn đến tệp hình ảnh.'
+      },
+      {
+        id: 11, part: 'mcq', lesson: 'Bài 11', level: 'Nhận biết',
+        question: 'Thẻ nào được dùng để chèn âm thanh vào trang web?',
+        options: ['<audio>', '<sound>', '<music>', '<mp3>'],
+        answer: 0,
+        explanation: 'HTML5 sử dụng thẻ <audio> để nhúng âm thanh.'
+      },
+      {
+        id: 12, part: 'mcq', lesson: 'Bài 11', level: 'Thông hiểu',
+        question: 'Thuộc tính nào giúp thanh điều khiển âm thanh (Play/Pause) xuất hiện?',
+        options: ['autoplay', 'loop', 'src', 'controls'],
+        answer: 3,
+        explanation: 'Thuộc tính controls hiển thị thanh điều khiển phát/dừng, âm lượng.'
+      },
+      {
+        id: 13, part: 'mcq', lesson: 'Bài 11', level: 'Nhận biết',
+        question: 'Thẻ <iframe> dùng để làm gì?',
+        options: ['Chèn hình ảnh', 'Chèn video offline', 'Nhúng một trang web hoặc tài liệu bên ngoài', 'Chèn file Word'],
+        answer: 2,
+        explanation: '<iframe> (inline frame) dùng để nhúng một trang web hoặc tài liệu HTML khác vào trang hiện tại.'
+      },
+      {
+        id: 14, part: 'mcq', lesson: 'Bài 11', level: 'Vận dụng',
+        question: 'Phương án nào nêu đúng đoạn mã HTML chèn ảnh anhtotnghiep.jpg rộng 800, cao 300 pixel (cùng thư mục)?',
+        options: [
+          '<img src="anhtotnghiep.jpg" width="800" height="300">',
+          '<img src="anhtotnghiep" width="800px" height="300px">',
+          '<img href="anhtotnghiep.jpg" width="800px" height="300px">',
+          '<img href="anhtotnghiep" width="800" height="300">'
+        ],
+        answer: 0,
+        explanation: 'Phải có phần mở rộng .jpg, dùng src, và giá trị width/height dạng số pixel không cần đơn vị px.'
+      },
+
+      // --- BÀI 12: BIỂU MẪU (15-23) ---
+      {
+        id: 15, part: 'mcq', lesson: 'Bài 12', level: 'Nhận biết',
+        question: 'Để gửi dữ liệu từ một biểu mẫu tới máy chủ khi người dùng nhấn nút, thẻ HTML nào được sử dụng?',
+        options: ['<input type="text">', '<input type="radio">', '<input type="checkbox">', '<input type="submit">'],
+        answer: 3,
+        explanation: 'type="submit" tạo nút gửi dữ liệu biểu mẫu.'
+      },
+      {
+        id: 16, part: 'mcq', lesson: 'Bài 12', level: 'Nhận biết',
+        question: 'Thẻ HTML nào dùng để tạo vùng nhập văn bản nhiều dòng trong biểu mẫu?',
+        options: ['<input type="text">', '<button>', '<input type="password">', '<textarea></textarea>'],
+        answer: 3,
+        explanation: '<textarea> dùng cho vùng nhập văn bản nhiều dòng.'
+      },
+      {
+        id: 17, part: 'mcq', lesson: 'Bài 12', level: 'Thông hiểu',
+        question: 'Thuộc tính action trong thẻ <form> có tác dụng gì?',
+        options: [
+          'Chỉ định phương thức gửi dữ liệu',
+          'Chỉ định địa chỉ trang nhận dữ liệu',
+          'Chỉ định kiểu dữ liệu',
+          'Chỉ định độ rộng của biểu mẫu'
+        ],
+        answer: 1,
+        explanation: 'action xác định URL xử lý dữ liệu khi biểu mẫu được gửi đi.'
+      },
+      {
+        id: 18, part: 'mcq', lesson: 'Bài 12', level: 'Thông hiểu',
+        question: 'Phương thức gửi dữ liệu GET có đặc điểm gì?',
+        options: [
+          'Dữ liệu được mã hóa trước khi gửi',
+          'Dữ liệu không hiển thị trên thanh địa chỉ',
+          'Dữ liệu hiển thị trên thanh địa chỉ của trình duyệt',
+          'Dữ liệu được gửi dưới dạng gói tin'
+        ],
+        answer: 2,
+        explanation: 'Phương thức GET đính kèm dữ liệu trực tiếp vào URL trên thanh địa chỉ.'
+      },
+      {
+        id: 19, part: 'mcq', lesson: 'Bài 12', level: 'Thông hiểu',
+        question: 'Phương thức gửi dữ liệu POST có đặc điểm gì?',
+        options: [
+          'Dữ liệu được đính kèm vào URL',
+          'Dữ liệu hiển thị trên thanh địa chỉ',
+          'Dữ liệu được gửi dưới dạng gói tin',
+          'Dữ liệu không được gửi'
+        ],
+        answer: 2,
+        explanation: 'POST gửi dữ liệu trong phần thân (body) của gói tin HTTP, không lộ trên URL.'
+      },
+      {
+        id: 20, part: 'mcq', lesson: 'Bài 12', level: 'Thông hiểu',
+        question: 'Nếu không chỉ định thuộc tính method trong thẻ form thì phương thức mặc định là gì?',
+        options: ['POST', 'GET', 'PUT', 'DELETE'],
+        answer: 1,
+        explanation: 'Mặc định method của <form> là GET.'
+      },
+      {
+        id: 21, part: 'mcq', lesson: 'Bài 12', level: 'Thông hiểu',
+        question: 'Nếu thuộc tính action không được chỉ định trong thẻ <form>, dữ liệu sẽ được gửi đến đâu?',
+        options: ['Trang chủ của website', 'Trang web mặc định của trình duyệt', 'Trang hiện tại', 'Một trang lỗi'],
+        answer: 2,
+        explanation: 'Khi bỏ trống action, dữ liệu được gửi về chính trang hiện tại.'
+      },
+      {
+        id: 22, part: 'mcq', lesson: 'Bài 12', level: 'Vận dụng',
+        question: 'Tạo nút chọn một mục (Lớp 10) trong danh sách radio: Lớp 10, Lớp 11, Lớp 12. Khai báo nào đúng?',
+        options: [
+          '<input type="radio" name="Khoi" value="Lớp 10"> 10',
+          '<input type="radio" name="Khoi" value="Lớp 10">Lớp 10',
+          '<input type="checkbox" name="Khoi" value="Lớp 10"> 10',
+          '<input type="checkbox" name="Khoi" value="Lớp 10"> Lớp 10'
+        ],
+        answer: 1,
+        explanation: 'Chọn 1 trong nhiều dùng type="radio", nhãn hiển thị sau thẻ là Lớp 10.'
+      },
+      {
+        id: 23, part: 'mcq', lesson: 'Bài 12', level: 'Vận dụng',
+        question: 'Có liên kết <a href="#binhluan">Bình luận</a>. Đoạn mã nào tạo vùng nhập 10 dòng 8 cột được liên kết đến?',
+        options: [
+          '<textarea name="binhluan" rows="10" cols="8"></textarea>',
+          '<textarea id="binhluan" rows="8" cols="10"></textarea>',
+          '<textarea name="binhluan" rows="8" cols="10"></textarea>',
+          '<textarea id="binhluan" rows="10" cols="8"></textarea>'
+        ],
+        answer: 3,
+        explanation: 'Phải dùng id="binhluan" để khớp với #binhluan, và rows="10" cols="8".'
+      },
+
+      // --- BÀI 13: KHÁI NIỆM, VAI TRÒ CỦA CSS (24-31) ---
+      {
+        id: 24, part: 'mcq', lesson: 'Bài 13', level: 'Nhận biết',
+        question: 'Mục tiêu chính của CSS trong xây dựng trang web là gì?',
+        options: [
+          'Định hình nội dung và cấu trúc trang web',
+          'Tạo hiệu ứng hoạt hình và chuyển cảnh',
+          'Trình bày bố cục và hình thức của các phần tử HTML',
+          'Tăng tốc độ tải trang'
+        ],
+        answer: 2,
+        explanation: 'CSS chịu trách nhiệm định dạng hình thức, màu sắc, bố cục trang web.'
+      },
+      {
+        id: 25, part: 'mcq', lesson: 'Bài 13', level: 'Nhận biết',
+        question: 'Các mẫu định dạng CSS được đặt trong cặp thẻ nào của tệp HTML?',
+        options: ['<title></title>', '<style></style>', '<body></body>', '<meta></meta>'],
+        answer: 1,
+        explanation: 'CSS nội bộ (CSS trong) đặt trong cặp thẻ <style></style>.'
+      },
+      {
+        id: 26, part: 'mcq', lesson: 'Bài 13', level: 'Thông hiểu',
+        question: 'Phương án nào sau đây KHÔNG phải là một cách thiết lập CSS?',
+        options: ['CSS ngoại tuyến.', 'CSS ngoài.', 'CSS trong.', 'CSS nội tuyến.'],
+        answer: 0,
+        explanation: '3 cách thiết lập CSS là CSS ngoài (external), CSS trong (internal) và CSS nội tuyến (inline).'
+      },
+      {
+        id: 27, part: 'mcq', lesson: 'Bài 13', level: 'Nhận biết',
+        question: 'Vùng mô tả (declaration block) của một mẫu định dạng CSS có dạng như thế nào?',
+        options: ['{thuộc tính giá trị;}', '{thuộc tính: giá trị,}', '{thuộc tính: giá trị;}', '{thuộc tính giá trị,}'],
+        answer: 2,
+        explanation: 'Cú pháp chuẩn là {thuộc_tính: giá_trị;}.'
+      },
+      {
+        id: 28, part: 'mcq', lesson: 'Bài 13', level: 'Thông hiểu',
+        question: 'Mẫu định dạng nào dưới đây là CSS nội tuyến?',
+        options: [
+          '<p style="color: green;">Text</p>',
+          '<link rel="stylesheet" href="styles.css">',
+          '<style> p {color: green;} </style>',
+          'h1 {color: green;}'
+        ],
+        answer: 0,
+        explanation: 'CSS nội tuyến khai báo trực tiếp qua thuộc tính style trong thẻ HTML.'
+      },
+      {
+        id: 29, part: 'mcq', lesson: 'Bài 13', level: 'Vận dụng',
+        question: 'Mẫu CSS căn lề giữa cho tất cả các thẻ h1 là:',
+        options: [
+          'h1 {text-index: center;}',
+          'h1 {text-position: center;}',
+          'h1 {text-indent: center;}',
+          'h1 {text-align: center;}'
+        ],
+        answer: 3,
+        explanation: 'text-align: center; dùng để căn giữa văn bản.'
+      },
+      {
+        id: 30, part: 'mcq', lesson: 'Bài 13', level: 'Vận dụng',
+        question: 'Mẫu CSS gồm chữ màu nâu và cỡ chữ 12px cho tất cả thẻ p là:',
+        options: [
+          'p {font-color: brown; font-size: 12px;}',
+          'p {color: brown; text-size: 12px;}',
+          'p {color: brown; font-size: 12px;}',
+          'p {text-color: brown; font-size: 12px;}'
+        ],
+        answer: 2,
+        explanation: 'Màu chữ dùng color, cỡ chữ dùng font-size.'
+      },
+      {
+        id: 31, part: 'mcq', lesson: 'Bài 13', level: 'Nhận biết',
+        question: 'Cách nào sau đây kết nối đúng tệp styles.css vào tệp HTML?',
+        options: [
+          '<!DOCTYPE html><link src="styles.css" rel="stylesheet" type="text/css">',
+          '<style>@import "styles.css";</style>',
+          '<head><link src="styles.css" rel="stylesheet" type="text/css"></head>',
+          '@import "styles.css";<!DOCTYPE html>'
+        ],
+        answer: 1,
+        explanation: 'Thẻ <link> chuẩn phải dùng href, không phải src. Phương án B sử dụng @import bên trong <style> là cú pháp hợp lệ.'
+      },
+
+      // --- BÀI 14: ĐỊNH DẠNG VĂN BẢN BẰNG CSS (32-44) ---
+      {
+        id: 32, part: 'mcq', lesson: 'Bài 14', level: 'Nhận biết',
+        question: 'Phông chữ "CSS history" (chữ không chân) thuộc loại nào?',
+        options: ['Monospace', 'Fantasy', 'Sans-serif', 'Cursive'],
+        answer: 2,
+        explanation: 'Phông chữ không chân thuộc họ sans-serif.'
+      },
+      {
+        id: 33, part: 'mcq', lesson: 'Bài 14', level: 'Nhận biết',
+        question: 'Kí hiệu nào cho biết một mẫu định dạng được ưu tiên cao nhất không phụ thuộc vị trí trong CSS?',
+        options: ['*', 'important!', '!important', 'important'],
+        answer: 2,
+        explanation: '!important đặt cuối khai báo thuộc tính để nâng độ ưu tiên cao nhất.'
+      },
+      {
+        id: 34, part: 'mcq', lesson: 'Bài 14', level: 'Thông hiểu',
+        question: 'Phát biểu nào sau đây SAI?',
+        options: [
+          'Nhiều mẫu cho cùng bộ chọn thì mẫu sau cùng áp dụng.',
+          'Thuộc tính text-decoration không có tính kế thừa.',
+          'Một mẫu CSS áp dụng cho phần tử sẽ tự động áp dụng cho con cháu (trừ ngoại lệ).',
+          'Mức độ ưu tiên của * là cao nhất.'
+        ],
+        answer: 3,
+        explanation: 'Bộ chọn toàn cục * có mức độ ưu tiên thấp nhất.'
+      },
+      {
+        id: 35, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS thiết lập thẻ p có cỡ chữ bằng 2 lần cỡ chữ phần tử gốc HTML là:',
+        options: ['p {font-size: 2em;}', 'p {font-size: 2rem;}', 'p {font-size: 2ex;}', 'p {font-size: 2cm;}'],
+        answer: 1,
+        explanation: 'rem (root em) tính theo cỡ chữ của phần tử gốc <html>.'
+      },
+      {
+        id: 36, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS định dạng phông chữ Courier cho toàn bộ nội dung trang HTML là:',
+        options: [
+          'all {font-style: Courier;}',
+          '* {font-family: Courier;}',
+          'p {font-family: Courier;}',
+          '* {font-weight: Courier;}'
+        ],
+        answer: 1,
+        explanation: '* chọn toàn bộ phần tử, font-family chọn phông chữ.'
+      },
+      {
+        id: 37, part: 'mcq', lesson: 'Bài 14', level: 'Nhận biết',
+        question: 'Để thiết lập kiểu chữ nghiêng của văn bản, dùng thuộc tính CSS nào?',
+        options: ['font-size', 'font-weight', 'font-style', 'font-family'],
+        answer: 2,
+        explanation: 'font-style: italic; tạo chữ nghiêng.'
+      },
+      {
+        id: 38, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS thiết lập h2 có cỡ chữ bằng 1,5 lần cỡ chữ của phần tử cha là:',
+        options: ['h2 {font-size: 1.5rem;}', 'h2 {font-size: 1.5em;}', 'h2 {font-size: 150px;}', 'h2 {font-size: 1.5ex;}'],
+        answer: 1,
+        explanation: 'Đơn vị em tính theo cỡ chữ của phần tử cha trực tiếp.'
+      },
+      {
+        id: 39, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS thiết lập chiều cao mỗi dòng của đoạn văn bằng 1,5 lần cỡ chữ của phần tử là:',
+        options: ['p {line-height: 1.5em;}', 'p {line-height: 1.5rem;}', 'p {line-height: 15px;}', 'p {line-height: 1.5in;}'],
+        answer: 0,
+        explanation: 'line-height: 1.5em; đặt chiều cao dòng gấp 1,5 lần cỡ chữ hiện tại của phần tử.'
+      },
+      {
+        id: 40, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS định dạng dòng đầu tiên của đoạn văn bản thụt vào bằng 3 kí tự là:',
+        options: ['p {text-align: 3ex;}', 'p {text-align: 3em;}', 'p {text-indent: 3em;}', 'p {text-indent: 3pt;}'],
+        answer: 2,
+        explanation: 'text-indent dùng để thụt lề dòng đầu tiên.'
+      },
+      {
+        id: 41, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Mẫu CSS định dạng kẻ giữa dòng chữ (gạch ngang) là:',
+        options: [
+          'p {text-decoration: line-center;}',
+          'p {text-decoration: overline;}',
+          'p {text-decoration: underline;}',
+          'p {text-decoration: line-through;}'
+        ],
+        answer: 3,
+        explanation: 'line-through tạo đường gạch ngang giữa chữ.'
+      },
+      {
+        id: 42, part: 'mcq', lesson: 'Bài 14', level: 'Thông hiểu',
+        question: 'Mẫu CSS khai báo đúng danh sách phông chữ có phông dự phòng không chân là:',
+        options: [
+          'p {font-family: Arial; Helvetica, sans-serif;}',
+          'p {font-family: Arial, Helvetica, sans-serif;}',
+          'p {font-style: Arial, Helvetica, sans-serif;}',
+          'p {font-family: "Arial, Helvetica", serif;}'
+        ],
+        answer: 1,
+        explanation: 'Các phông trong font-family phân cách bởi dấu phẩy, phông không chân là sans-serif.'
+      },
+      {
+        id: 43, part: 'mcq', lesson: 'Bài 14', level: 'Nhận biết',
+        question: 'Để thiết lập chữ đậm cho văn bản, em sử dụng mẫu CSS nào?',
+        options: ['font-style: bold;', 'text-decoration: bold;', 'font-family: bold;', 'font-weight: bold;'],
+        answer: 3,
+        explanation: 'font-weight: bold; làm đậm văn bản.'
+      },
+      {
+        id: 44, part: 'mcq', lesson: 'Bài 14', level: 'Vận dụng',
+        question: 'Cho đoạn mã HTML và CSS sau:',
+        code: `<style>\n  .tieude {color: yellow; font-weight: bold;}\n  #tieude {color: red; font-style: italic;}\n</style>\n<h2 id="tieude" class="tieude">Tin học</h2>`,
+        options: [
+          'Màu vàng, in đậm và không nghiêng.',
+          'Màu đỏ, in đậm và nghiêng.',
+          'Màu đỏ, in nghiêng và không đậm.',
+          'Màu vàng, in đậm và nghiêng.'
+        ],
+        answer: 1,
+        explanation: 'Bộ chọn id #tieude ưu tiên cao hơn class .tieude nên color lấy red, đồng thời vẫn nhận font-weight: bold từ class và font-style: italic từ id.'
+      },
+
+      // --- BÀI 15: TẠO MÀU CHO CHỮ VÀ NỀN (45-58) ---
+      {
+        id: 45, part: 'mcq', lesson: 'Bài 15', level: 'Nhận biết',
+        question: 'Hệ màu nào sau đây được HTML và CSS hỗ trợ?',
+        options: ['RYB và RGB.', 'RGB và HSL.', 'HSL và RYB.', 'CMYK và HSL.'],
+        answer: 1,
+        explanation: 'HTML/CSS hỗ trợ các hệ màu RGB, HEX, HSL.'
+      },
+      {
+        id: 46, part: 'mcq', lesson: 'Bài 15', level: 'Vận dụng',
+        question: 'Cách thiết lập màu đen trong hệ màu RGB là:',
+        options: ['rgb(100%, 100%, 100%)', '#808080', 'rgb(255, 255, 255)', 'rgb(0%, 0%, 0%)'],
+        answer: 3,
+        explanation: 'Màu đen là sự vắng mặt của ánh sáng, giá trị cả 3 kênh đều bằng 0.'
+      },
+      {
+        id: 47, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Sơ đồ mô tả quan hệ cha - con trực tiếp giữa phần tử E (ngoài) và F (bên trong trực tiếp) biểu diễn bộ chọn CSS nào?',
+        options: ['E F', 'E ~ F', 'E > F', 'E + F'],
+        answer: 2,
+        explanation: 'Bộ chọn E > F áp dụng cho phần tử F là con trực tiếp của E.'
+      },
+      {
+        id: 48, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Sơ đồ mô tả hai phần tử E và F cùng cấp kế tiếp ngay sau (anh em liền kề) biểu diễn bộ chọn CSS nào?',
+        options: ['E F', 'E ~ F', 'E > F', 'E + F'],
+        answer: 3,
+        explanation: 'Bộ chọn E + F áp dụng cho phần tử F đứng liền kề ngay sau E và cùng cha.'
+      },
+      {
+        id: 49, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Sơ đồ mô tả phần tử F là hậu duệ bất kì (con, cháu...) nằm bên trong E biểu diễn bộ chọn CSS nào?',
+        options: ['E F', 'E ~ F', 'E > F', 'E + F'],
+        answer: 0,
+        explanation: 'Bộ chọn E F (dấu cách) áp dụng cho tất cả phần tử F nằm trong E (không phân biệt con hay cháu).'
+      },
+      {
+        id: 50, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Sơ đồ mô tả F là anh em cùng cha đứng sau E (không nhất thiết liền kề) biểu diễn bộ chọn CSS nào?',
+        options: ['E F', 'E ~ F', 'E > F', 'E + F'],
+        answer: 1,
+        explanation: 'Bộ chọn E ~ F áp dụng cho tất cả phần tử F cùng cấp đứng sau E.'
+      },
+      {
+        id: 51, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Mã rgb(0, 255, 0) đại diện cho màu nào trong hệ màu RGB?',
+        options: ['Màu đỏ', 'Màu xanh lá cây', 'Màu xanh dương', 'Màu vàng'],
+        answer: 1,
+        explanation: 'R=0, G=255 (Green), B=0 là màu xanh lá cây.'
+      },
+      {
+        id: 52, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Mẫu CSS nào áp dụng cho các phần tử có quan hệ cha con trực tiếp?',
+        options: [
+          'div p {background-color: lightblue;}',
+          'p + em {color: red;}',
+          'p > strong {color: green;}',
+          'strong em {color: gray;}'
+        ],
+        answer: 2,
+        explanation: 'Kí tự > biểu diễn quan hệ cha - con trực tiếp.'
+      },
+      {
+        id: 53, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Chọn phát biểu SAI:',
+        options: [
+          'background-color định dạng màu nền.',
+          'border định dạng màu khung viền quanh phần tử.',
+          'back-color định dạng màu nền.',
+          'color định dạng màu chữ.'
+        ],
+        answer: 2,
+        explanation: 'Không có thuộc tính CSS nào tên là back-color.'
+      },
+      {
+        id: 54, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Phát biểu nào sau đây SAI với hệ màu HSL?',
+        options: [
+          'S là độ bão hòa 0%-100%, 0% là xám.',
+          'H (Hue) là độ sáng với giá trị từ 0% đến 100%, đặt Hue = 50% để có màu đúng.',
+          'L (Lightness) là độ sáng 0%-100%, 50% là màu đúng.',
+          'H (Hue) là vòng tròn màu từ 0 đến 360.'
+        ],
+        answer: 1,
+        explanation: 'H (Hue) là sắc độ/vòng tròn màu (0–360 độ), không phải độ sáng (L mới là độ sáng).'
+      },
+      {
+        id: 55, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Phát biểu nào sau đây ĐÚNG?',
+        options: [
+          'Màu chữ, màu nền, viền đều có tính kế thừa.',
+          'Mỗi giá trị RGB nằm trong khoảng từ 0 đến 256.',
+          'Trong hệ màu HSL, màu sẽ biến mất chỉ còn xám khi độ bão hòa bằng 0%.',
+          'Trong hệ màu RGB có 255 màu xám.'
+        ],
+        answer: 2,
+        explanation: 'Khi Saturation = 0%, màu mất hết sắc độ và chỉ còn màu xám. (RGB từ 0 đến 255, tức 256 màu xám).'
+      },
+      {
+        id: 56, part: 'mcq', lesson: 'Bài 15', level: 'Thông hiểu',
+        question: 'Phát biểu nào sau đây SAI khi nói về các bộ chọn CSS?',
+        options: [
+          'Bộ chọn div p áp dụng cho tất cả <p> là con trực tiếp của <div>',
+          'div > p áp dụng cho <p> con trực tiếp của <div>',
+          'em + strong áp dụng cho <strong> ngay sau <em>',
+          'h1 ~ p áp dụng cho tất cả <p> sau <h1> cùng cấp'
+        ],
+        answer: 0,
+        explanation: 'div p áp dụng cho tất cả <p> là con hoặc cháu (hậu duệ) bên trong <div>, không chỉ con trực tiếp.'
+      },
+      {
+        id: 57, part: 'mcq', lesson: 'Bài 15', level: 'Vận dụng',
+        question: 'Mẫu CSS định dạng h1 chữ đậm, màu chữ đỏ và màu nền hồng nhạt:',
+        options: [
+          'h1 {font-style: italic; color: rgb(255, 0, 0); background-color: lightpink;}',
+          'h1 {font-weight: bold; color: rgb(255, 0, 0); background-color: lightpink;}',
+          'h1 {font-weight: bold; color: rgb(0, 0, 255); background-color: lightpink;}',
+          'h1 {font-style: italic; color: lightpink; background-color: rgb(255, 0, 0);}'
+        ],
+        answer: 1,
+        explanation: 'font-weight: bold (chữ đậm), rgb(255, 0, 0) (đỏ), background-color: lightpink (nền hồng nhạt).'
+      },
+      {
+        id: 58, part: 'mcq', lesson: 'Bài 15', level: 'Vận dụng',
+        question: 'Đặt màu nền đen (#000000) cho một phần tử, cách khai báo chính xác là:',
+        options: [
+          'background-color = #00000',
+          'background: color (#000000)',
+          'background-color: #000000',
+          'background-color = rgb(0,0,0)'
+        ],
+        answer: 2,
+        explanation: 'CSS dùng dấu hai chấm : giữa thuộc tính và giá trị.'
+      },
+
+      // --- BÀI 16: ĐỊNH DẠNG KHUNG (59-77) ---
+      {
+        id: 59, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Phần tử nào dưới đây là phần tử khối (block level element)?',
+        options: ['<div>', '<span>', '<img>', '<a>'],
+        answer: 0,
+        explanation: '<div> là phần tử khối mặc định chiếm cả chiều ngang dòng.'
+      },
+      {
+        id: 60, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Phần tử HTML nào dưới đây là phần tử nội tuyến (inline level element)?',
+        options: ['<p>', '<div>', '<span>', '<section>'],
+        answer: 2,
+        explanation: '<span> là phần tử nội tuyến (inline).'
+      },
+      {
+        id: 61, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Câu nào mô tả chính xác về phần tử nội tuyến (inline)?',
+        options: [
+          'Chiếm hết chiều ngang của thành phần bao quanh.',
+          'Các phần tử nhúng bên trong một phần tử khác.',
+          'Kéo dài từ đầu hàng cho đến cuối tài liệu web.',
+          'Luôn bắt đầu trên một dòng mới.'
+        ],
+        answer: 1,
+        explanation: 'Phần tử inline chỉ chiếm vừa đủ độ rộng nội dung và thường nằm lồng trong phần tử khác.'
+      },
+      {
+        id: 62, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Thuộc tính CSS chuyển đổi phần tử khối thành nội tuyến:',
+        options: ['display: inline', 'display: block', 'display: none', 'display: inline-block'],
+        answer: 0,
+        explanation: 'display: inline chuyển phần tử sang hiển thị nội tuyến.'
+      },
+      {
+        id: 63, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Thuộc tính margin trong định dạng khung CSS dùng để:',
+        options: [
+          'Tạo khoảng cách từ nội dung văn bản đến đường viền ngoài của khung.',
+          'Tạo khoảng cách từ đường viền ngoài của khung đến văn bản xung quanh.',
+          'Đặt màu nền.',
+          'Đặt kích thước.'
+        ],
+        answer: 1,
+        explanation: 'margin là vùng lề ngoài, tạo khoảng cách từ viền khung đến các phần tử xung quanh.'
+      },
+      {
+        id: 64, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Giá trị solid của border-style tạo đường viền kiểu nào?',
+        options: ['Nét đứt đoạn', 'Nét đơn liền mạch', 'Nét đôi', 'Nét chấm chấm'],
+        answer: 1,
+        explanation: 'solid là viền nét đơn liền mạch.'
+      },
+      {
+        id: 65, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Áp dụng cùng kiểu cho <p class="text"> và <div class="text">:',
+        options: ['p.text { ... }', '.text { ... }', 'text { ... }', '#text { ... }'],
+        answer: 1,
+        explanation: 'Bộ chọn class dùng dấu chấm .text.'
+      },
+      {
+        id: 66, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Khi nào nên sử dụng lớp (class) trong HTML?',
+        options: [
+          'Áp dụng cho tất cả phần tử cùng loại.',
+          'Áp dụng kiểu cho một nhóm phần tử có ý nghĩa gần giống nhau.',
+          'Định danh duy nhất cho một phần tử.',
+          'Không bao giờ.'
+        ],
+        answer: 1,
+        explanation: 'class dùng chung cho nhiều phần tử.'
+      },
+      {
+        id: 67, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Bộ chọn dùng cho phần tử có id là header:',
+        options: ['header { ... }', '.header { ... }', '#header { ... }', '*header { ... }'],
+        answer: 2,
+        explanation: 'Bộ chọn id dùng dấu thăng #.'
+      },
+      {
+        id: 68, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Công dụng đúng nhất của border-radius:',
+        options: ['Tạo viền tròn (bo góc) cho phần tử.', 'Tạo viền liền mạch.', 'Ẩn viền.', 'Tạo viền đứt đoạn.'],
+        answer: 0,
+        explanation: 'border-radius dùng để bo tròn các góc khung viền.'
+      },
+      {
+        id: 69, part: 'mcq', lesson: 'Bài 16', level: 'Nhận biết',
+        question: 'Em có thể sử dụng bộ chọn id để định dạng cho:',
+        options: ['Một nhóm phần tử cùng nghĩa.', 'Chỉ một phần tử duy nhất có id đó.', 'Tất cả phần tử cùng loại.', 'Không thể sử dụng.'],
+        answer: 1,
+        explanation: 'Mỗi id là duy nhất trong tài liệu HTML.'
+      },
+      {
+        id: 70, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Để tất cả thẻ <p> trong một vùng hiển thị liền nhau trên cùng một dòng mà không xuống dòng:',
+        options: [
+          'display: inline cho tất cả thẻ <p>',
+          'display: block cho tất cả thẻ <p>',
+          'display: inline-block cho tất cả thẻ <p>',
+          'display: flex cho tất cả thẻ <p>'
+        ],
+        answer: 0,
+        explanation: 'display: inline giúp các phần tử khối xếp liền nhau trên cùng một dòng văn bản.'
+      },
+      {
+        id: 71, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Muốn hình ảnh vừa hiển thị liền với văn bản mà vẫn chỉnh được width/height:',
+        options: [
+          '<img> với display: inline-block',
+          '<img> với display: block',
+          '<div> với display: inline',
+          '<span> với display: block'
+        ],
+        answer: 0,
+        explanation: 'inline-block kết hợp ưu điểm nằm cùng dòng của inline và chỉnh được kích thước của block.'
+      },
+      {
+        id: 72, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Tạo khung viền dày 5px màu xanh lá cây, kiểu viền đứt nét:',
+        options: ['border: 5px solid green', 'border: 5px dotted green', 'border: 5px dashed green', 'border: 5px none green'],
+        answer: 2,
+        explanation: 'dashed là nét đứt (khác dotted là nét chấm).'
+      },
+      {
+        id: 73, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Tạo khoảng cách 20px giữa nội dung và viền của một div:',
+        options: ['padding: 20px', 'margin: 20px', 'border: 20px solid black', 'width: 20px'],
+        answer: 0,
+        explanation: 'padding là vùng đệm giữa nội dung và đường viền.'
+      },
+      {
+        id: 74, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML và CSS sau (không áp dụng cho td). Đặc điểm bảng là gì?',
+        code: `<style> table { border: 1px solid red; } </style>\n<table>\n  <tr><td>Sản phẩm</td><td>Đơn giá (VNĐ)</td></tr>\n  <tr><td>Máy tính xách tay</td><td>7 000 000</td></tr>\n</table>`,
+        options: [
+          'Viền của các ô màu đỏ.',
+          'Viền bảng và ô đều màu đỏ.',
+          'Viền của bảng có màu đỏ.',
+          'Viền dòng tiêu đề màu đỏ.'
+        ],
+        answer: 2,
+        explanation: 'Thuộc tính border không có tính kế thừa nên chỉ viền ngoài của <table> có màu đỏ.'
+      },
+      {
+        id: 75, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Đoạn mã CSS nào định dạng cỡ chữ 20 pixel với đường viền là các dấu chấm liền nhau?',
+        options: [
+          'p {font-size: 20px; border-style: solid;}',
+          'p {font-size: 20px; border-style: dotted;}',
+          'p {font-size: 20pt; border-style: solid;}',
+          'p {font-size: 20pt; border-style: dotted;}'
+        ],
+        answer: 1,
+        explanation: 'Cỡ chữ 20px và viền chấm là dotted.'
+      },
+      {
+        id: 76, part: 'mcq', lesson: 'Bài 16', level: 'Thông hiểu',
+        question: 'Cho đoạn mã sau. Cỡ chữ, vùng lề, vùng đệm tương ứng là:',
+        code: `<style> p { font-size: 25px; padding: 30px; margin: 20px; } </style>\n<body><p>Chúc em thi tốt!</p></body>`,
+        options: ['30px, 20px, 25px.', '25px, 20px, 30px.', '20px, 30px, 25px.', '25px, 30px, 20px.'],
+        answer: 1,
+        explanation: 'Thứ tự hỏi là cỡ chữ (font-size: 25px), vùng lề (margin: 20px), vùng đệm (padding: 30px).'
+      },
+      {
+        id: 77, part: 'mcq', lesson: 'Bài 16', level: 'Vận dụng',
+        question: 'Cho các bộ chọn CSS sau. Đoạn mã HTML nào tạo dòng chữ viền nét liền?',
+        code: `.dong { font-size: 30px; color: green; border-style: dotted; }\n#doan { font-size: 30px; color: green; border-style: solid; }`,
+        options: [
+          '<p id="doan">Chúc em thi tốt!</p>',
+          '<p class="doan">Chúc em thi tốt!</p>',
+          '<p id="dong">Chúc em thi tốt!</p>',
+          '<p class="dong">Chúc em thi tốt!</p>'
+        ],
+        answer: 0,
+        explanation: '#doan là id nên dùng id="doan" để áp dụng border-style: solid.'
+      },
+
+      // --- PHẦN 2: TRẮC NGHIỆM ĐÚNG / SAI (TF 1-22) ---
+      {
+        id: 101, tfNumber: 1, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<head>\n  <link rel="stylesheet" href="style.css">\n  <style> h1 {color: blue;} </style>\n</head>\n<body>\n  <h1 style="color: red;">Tin học 12</h1>\n</body>`,
+        statements: [
+          { text: 'Trang web sử dụng cả ba cách thiết lập CSS: CSS ngoài, CSS trong và CSS nội tuyến.', answer: true, explanation: 'Gồm <link> (ngoài), <style> (trong), và style="..." (nội tuyến).' },
+          { text: 'Dòng chữ “Tin học 12” hiển thị màu xanh dương.', answer: false, explanation: 'CSS nội tuyến (color: red) ưu tiên cao hơn CSS trong nên hiển thị màu đỏ.' },
+          { text: 'Thẻ <link> kết nối tệp style.css vào trang web bằng thuộc tính href.', answer: true, explanation: 'Thuộc tính href chỉ đường dẫn tới tệp CSS ngoài.' },
+          { text: 'Mẫu định dạng trong cặp thẻ <style></style> chỉ áp dụng được cho một phần tử h1 duy nhất.', answer: false, explanation: 'Bộ chọn thẻ h1 áp dụng cho tất cả các thẻ <h1> trên trang.' }
+        ]
+      },
+      {
+        id: 102, tfNumber: 2, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Tệp contact.html có câu lệnh sau:',
+        code: `<a href="mailto:sinhvien@example.com">Gửi email cho sinh viên</a>`,
+        statements: [
+          { text: 'Câu lệnh tạo liên kết đến địa chỉ thư điện tử sinhvien@example.com.', answer: true, explanation: 'Tiền tố mailto: tạo liên kết gửi email.' },
+          { text: 'Khi nháy chuột vào liên kết, một trang web sẽ mở ra để soạn thư điện tử.', answer: false, explanation: 'Nó mở ứng dụng thư điện tử mặc định trên máy, không mở trang web soạn thư.' },
+          { text: 'Liên kết này sẽ mở ứng dụng thư điện tử mặc định trên máy tính của người dùng.', answer: true, explanation: 'Đúng theo hành vi chuẩn của giao thức mailto:.' },
+          { text: 'Thuộc tính href có thể chứa các thông tin khác địa chỉ thư điện tử.', answer: true, explanation: 'Có thể chứa URL web, đường dẫn tệp, #id, tel:,...' }
+        ]
+      },
+      {
+        id: 103, tfNumber: 3, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML và CSS sau:',
+        code: `<style>\n  div {font-family: Arial; font-size: 16px;}\n  p {font-size: 1.5em; text-indent: 2em;}\n</style>\n<div><p>Học đi đôi với hành.</p></div>`,
+        statements: [
+          { text: 'Đoạn văn trong thẻ <p> hiển thị bằng phông chữ Arial.', answer: true, explanation: 'font-family có tính kế thừa từ thẻ cha <div>.' },
+          { text: 'Cỡ chữ của đoạn văn là 24px.', answer: true, explanation: '1.5em của thẻ <p> = 1.5 × 16px = 24px.' },
+          { text: 'Thuộc tính text-indent dùng để căn giữa đoạn văn.', answer: false, explanation: 'text-indent dùng để thụt lề dòng đầu tiên, không phải căn giữa.' },
+          { text: 'Dòng đầu tiên của đoạn văn thụt vào 32px.', answer: false, explanation: '2em trong text-indent tính theo cỡ chữ của chính <p> (24px): 2 × 24px = 48px.' }
+        ]
+      },
+      {
+        id: 104, tfNumber: 4, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML và CSS sau:',
+        code: `<style>\n  div > p {color: blue;}\n  h2 + p {color: rgb(255, 0, 0);}\n</style>\n<div>\n  <h2>Tin học</h2>\n  <p>Đoạn 1</p>\n  <p>Đoạn 2</p>\n</div>`,
+        statements: [
+          { text: 'Dòng chữ “Đoạn 2” có màu xanh dương.', answer: true, explanation: 'Đoạn 2 khớp với bộ chọn div > p nên có màu xanh dương.' },
+          { text: 'Dòng chữ “Đoạn 1” có màu xanh dương.', answer: false, explanation: 'Đoạn 1 khớp h2 + p (độ ưu tiên cao hơn) nên có màu đỏ.' },
+          { text: 'Giá trị rgb(255, 0, 0) cho cùng màu với giá trị red.', answer: true, explanation: 'R=255, G=0, B=0 là màu đỏ thuần.' },
+          { text: 'Bộ chọn h2 + p áp dụng cho tất cả các phần tử <p> đứng sau phần tử <h2>.', answer: false, explanation: 'Dấu + chỉ chọn phần tử liền kề ngay sau <h2>.' }
+        ]
+      },
+      {
+        id: 105, tfNumber: 5, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Vận dụng',
+        question: 'Cho mẫu CSS sau:',
+        code: `.hop { width: 200px; padding: 10px; border: 2px dashed black; margin: 15px; }`,
+        statements: [
+          { text: 'Vùng nội dung của phần tử rộng 200px.', answer: true, explanation: 'Mặc định width xác định độ rộng vùng nội dung (content-box).' },
+          { text: 'Tính cả vùng đệm và đường viền (không tính vùng lề), phần tử rộng 224px.', answer: true, explanation: '200 + 2×10 (padding) + 2×2 (border) = 224px.' },
+          { text: 'Khai báo margin: 15px tạo khoảng cách 15px giữa nội dung và đường viền.', answer: false, explanation: 'margin là lề ngoài, padding mới là khoảng cách từ nội dung đến viền.' },
+          { text: 'Đường viền của phần tử là nét liền màu đen.', answer: false, explanation: 'dashed là đường viền nét đứt.' }
+        ]
+      },
+      {
+        id: 106, tfNumber: 6, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML và CSS sau:',
+        code: `<style>\n  table, th, td {border: 1px solid black;}\n  th {background-color: lightblue; text-align: left;}\n</style>\n<table>\n  <tr><th>Tên</th><th>Ngày sinh</th></tr>\n  <tr><td>Nguyễn Văn A</td><td>01/01/2000</td></tr>\n  <tr><td><b>Trần Thị B</b></td><td>02/02/2001</td></tr>\n</table>`,
+        statements: [
+          { text: 'Bảng có 3 hàng và 2 cột.', answer: true, explanation: 'Có 3 thẻ <tr> và mỗi hàng có 2 ô.' },
+          { text: 'Các ô ở hàng đầu tiên có màu nền xanh nhạt.', answer: true, explanation: 'Hàng đầu tiên dùng thẻ <th> có background-color: lightblue.' },
+          { text: 'Chữ ở hàng đầu tiên không được in đậm.', answer: false, explanation: 'Thẻ tiêu đề bảng <th> mặc định luôn in đậm.' },
+          { text: 'Nếu chỉ giữ mẫu table {border: 1px solid black;} thì các ô trong bảng vẫn có viền.', answer: false, explanation: 'Thuộc tính border không có tính kế thừa vào các ô td/th.' }
+        ]
+      },
+      {
+        id: 107, tfNumber: 7, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Đoạn mã HTML tạo danh sách liên kết mạng xã hội:',
+        code: `<p>Theo dõi chúng tôi trên:</p>\n<ul>\n  <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>\n  <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>\n  <li><a href="https://www.twitter.com" target="_blank">Twitter</a></li>\n</ul>`,
+        statements: [
+          { text: 'Sử dụng thẻ <a> để tạo liên kết tới các trang mạng xã hội như Facebook, Instagram và Twitter.', answer: true, explanation: 'Thẻ <a> dùng để tạo siêu liên kết.' },
+          { text: 'Tất cả các liên kết trong danh sách đều mở trong cùng một cửa sổ.', answer: false, explanation: 'target="_blank" mở liên kết ở tab/cửa sổ mới.' },
+          { text: 'Thẻ <ul> được sử dụng để tạo danh sách không thứ tự cho các liên kết.', answer: true, explanation: '<ul> là unordered list (danh sách không thứ tự).' },
+          { text: 'Thẻ <p> chỉ có thể chứa các thẻ <a> tạo liên kết trong đoạn văn.', answer: false, explanation: '<p> chứa được nhiều thẻ nội tuyến khác như <span>, <b>, <i>,...' }
+        ]
+      },
+      {
+        id: 108, tfNumber: 8, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<form action="#" method="GET">\n  <input type="text" name="fullname" placeholder="Nhập họ và tên">\n  <input type="submit" value="Gửi">\n</form>`,
+        statements: [
+          { text: 'Thẻ <form> được sử dụng để tạo biểu mẫu thu thập thông tin từ người dùng.', answer: true, explanation: '<form> bao bọc các điều khiển nhập liệu.' },
+          { text: 'Cả hai thẻ <input> đều có thẻ đóng.', answer: false, explanation: '<input> là thẻ rỗng, không có thẻ đóng.' },
+          { text: 'Thuộc tính placeholder sẽ hiển thị văn bản mặc định trong ô nhập liệu khi chưa nhập dữ liệu.', answer: true, explanation: 'placeholder hiện gợi ý mờ khi ô trống.' },
+          { text: 'Nút "Gửi" sẽ gửi dữ liệu trong biểu mẫu tới trang web hiện tại.', answer: true, explanation: 'action="#" gửi dữ liệu tới chính trang hiện tại.' }
+        ]
+      },
+      {
+        id: 109, tfNumber: 9, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<form>\n  <p>Chọn hoạt động ngoại khóa bạn muốn tham gia:</p>\n  <select name="activities">\n    <option value="music">Hát và nhảy</option>\n    <option value="sports">Thể thao</option>\n    <option value="art">Nghệ thuật</option>\n  </select>\n</form>`,
+        statements: [
+          { text: 'Học sinh có thể chọn một hoạt động từ danh sách.', answer: true, explanation: 'Thẻ <select> tạo danh sách thả xuống để chọn.' },
+          { text: 'Cụm từ “Chọn hoạt động ngoại khóa bạn muốn tham gia” có thể được thay thế bằng thẻ <label> để cải thiện khả năng truy cập.', answer: true, explanation: '<label> liên kết ngữ nghĩa tốt hơn với phần tử biểu mẫu.' },
+          { text: 'Có thể chọn nhiều hoạt động cùng lúc từ danh sách.', answer: false, explanation: '<select> mặc định không có thuộc tính multiple nên chỉ chọn được 1.' },
+          { text: 'Để gửi thông tin đã chọn, cần có nút Submit.', answer: true, explanation: 'Cần <input type="submit"> hoặc <button type="submit">.' }
+        ]
+      },
+      {
+        id: 110, tfNumber: 10, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<iframe src="https://www.example.com" width="300" height="200"></iframe>`,
+        statements: [
+          { text: 'Thẻ <iframe> được sử dụng để nhúng nội dung từ một trang web khác.', answer: true, explanation: '<iframe> dùng để nhúng trang web/tài liệu khác.' },
+          { text: 'Kích thước khung hiển thị là 300px × 200px.', answer: true, explanation: 'width="300" height="200" tương ứng 300px × 200px.' },
+          { text: 'iframe được gọi là khung nội tuyến.', answer: true, explanation: 'iframe là viết tắt của inline frame.' },
+          { text: '<iframe> không có thẻ đóng.', answer: false, explanation: '<iframe> bắt buộc có thẻ đóng </iframe>.' }
+        ]
+      },
+      {
+        id: 111, tfNumber: 11, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<video controls>\n  <source src="video.mp4" type="video/mp4">\n  Trình duyệt không hỗ trợ video này.\n</video>`,
+        statements: [
+          { text: 'Thẻ <source> dùng để chỉ định nguồn video.', answer: true, explanation: 'Thẻ <source> khai báo tệp video và kiểu MIME.' },
+          { text: 'Video sẽ được phát tự động khi mở trang web.', answer: false, explanation: 'Không có thuộc tính autoplay nên video không tự phát.' },
+          { text: 'Dòng chữ “Trình duyệt không hỗ trợ video này.” chỉ hiển thị khi trình duyệt không hỗ trợ thẻ <video>.', answer: true, explanation: 'Đây là nội dung dự phòng (fallback).' },
+          { text: 'Thẻ <video> không cần thẻ <source> để hoạt động.', answer: true, explanation: 'Có thể khai báo thuộc tính src trực tiếp trên thẻ <video>.' }
+        ]
+      },
+      {
+        id: 112, tfNumber: 12, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<audio src="music.mp3" controls loop></audio>`,
+        statements: [
+          { text: 'Thẻ <audio> được sử dụng để phát âm thanh trên trang web.', answer: true, explanation: 'Đúng chức năng của thẻ <audio>.' },
+          { text: 'Thuộc tính loop làm cho âm thanh được phát lặp lại.', answer: true, explanation: 'loop tự động phát lại khi kết thúc.' },
+          { text: 'Nếu không có thuộc tính controls, người dùng sẽ không thể điều khiển phát âm thanh.', answer: true, explanation: 'controls hiển thị nút play/pause, âm lượng.' },
+          { text: 'Kích thước của audio có thể được điều chỉnh bằng thuộc tính width và height.', answer: false, explanation: 'Thẻ <audio> không hỗ trợ thuộc tính width và height.' }
+        ]
+      },
+      {
+        id: 113, tfNumber: 13, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<form>\n  <p>Ý kiến của bạn về chiến dịch bảo vệ môi trường:</p>\n  <textarea name="feedback" rows="4" cols="50"></textarea><br>\n  <input type="submit" value="Gửi ý kiến">\n</form>`,
+        statements: [
+          { text: 'Học sinh có thể nhập ý kiến vào ô nhập liệu dạng văn bản.', answer: true, explanation: '<textarea> cho phép nhập văn bản.' },
+          { text: 'Thẻ <textarea> không cho phép người dùng nhập nhiều dòng văn bản.', answer: false, explanation: '<textarea> được thiết kế để nhập nhiều dòng.' },
+          { text: 'Có thể gửi ý kiến mà không cần nhấn chuột vào nút “Gửi ý kiến”.', answer: false, explanation: 'Cần gửi form qua nút submit.' },
+          { text: 'Học sinh muốn gửi thông tin phải nhấn nút Submit.', answer: true, explanation: 'Nhấn nút type="submit" để gửi biểu mẫu.' }
+        ]
+      },
+      {
+        id: 114, tfNumber: 14, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<form>\n  <label for="user">Người dùng</label>\n  <input type="text" id="user" name="user"><br>\n  <label for="password">Mật khẩu</label>\n  <input type="password" id="password" name="password"><br>\n  <input type="submit" value="Đăng nhập">\n</form>`,
+        statements: [
+          { text: 'Thẻ <input> đầu tiên cho phép người dùng nhập tên đăng nhập.', answer: true, explanation: 'Ô type="text" id="user" dùng nhập tên đăng nhập.' },
+          { text: 'Dữ liệu nhập vào ô mật khẩu sẽ được ẩn đi.', answer: true, explanation: 'type="password" hiển thị dấu chấm/sao thay vì kí tự gốc.' },
+          { text: 'Nếu không thêm thuộc tính action cho form, dữ liệu sẽ không được gửi đi.', answer: false, explanation: 'Thiếu action vẫn gửi dữ liệu về chính trang hiện tại.' },
+          { text: 'Thuộc tính for của thẻ <label> liên kết nhãn với ô nhập liệu có id tương ứng.', answer: true, explanation: 'for="user" gắn với id="user".' }
+        ]
+      },
+      {
+        id: 115, tfNumber: 15, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<form>\n  <label for="username">Tài khoản</label>\n  <input type="text" id="username" name="username"><br>\n  <label for="email">Email</label>\n  <input type="email" id="email" name="email"><br>\n  <label for="password">Mật khẩu</label>\n  <input type="password" id="password" name="password"><br>\n  <input type="submit" value="Đăng kí">\n</form>`,
+        statements: [
+          { text: 'Kiểu dữ liệu cho tài khoản là text.', answer: true, explanation: 'Thẻ <input type="text">.' },
+          { text: 'Khi nhập dữ liệu vào ô mật khẩu, dữ liệu sẽ được hiển thị rõ ràng.', answer: false, explanation: 'type="password" sẽ ẩn kí tự nhập vào.' },
+          { text: 'Phương thức gửi dữ liệu mặc định là POST.', answer: false, explanation: 'Phương thức mặc định của <form> là GET.' },
+          { text: 'Thẻ <input> cho email giúp người dùng nhập đúng định dạng email.', answer: true, explanation: 'type="email" tự kiểm tra định dạng email có @.' }
+        ]
+      },
+      {
+        id: 116, tfNumber: 16, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Câu lạc bộ Thiết kế đồ họa tạo biểu mẫu đăng kí:',
+        code: `<form action="dangki.php">\n  <h3>Đăng kí thành viên Câu lạc bộ Thiết kế đồ họa</h3>\n  Họ tên: <input type="text" name="ten"><br>\n  Ban muốn đăng kí:\n  <input type="radio" name="optban" value="thietke"> Ban thiết kế\n  <input type="radio" name="optban" value="truyenthong"> Ban truyền thông<br>\n  <input type="submit" name="gui" value="Gửi">\n</form>`,
+        statements: [
+          { text: 'Biểu mẫu trên có sử dụng một ô nhập văn bản chỉ cho phép nhập một dòng.', answer: true, explanation: 'Thẻ <input type="text"> chỉ nhập một dòng.' },
+          { text: 'Nhãn của nút lệnh được tạo bởi đoạn mã HTML trên là gui.', answer: false, explanation: 'Nhãn hiển thị trên nút là thuộc tính value="Gửi", không phải name="gui".' },
+          { text: 'Trong các mục chọn của biểu mẫu trên, chỉ được lựa chọn một mục để đăng kí tham gia vào một ban.', answer: true, explanation: 'Hai radio có cùng name="optban" nên chỉ chọn được 1.' },
+          { text: 'Để <h3> có chữ vàng nền đỏ cần khai báo: <style> h3.header{color: yellow; background-color: red;} </style>', answer: false, explanation: 'Thẻ <h3> không có class="header", phải dùng bộ chọn h3 {...}.' }
+        ]
+      },
+      {
+        id: 117, tfNumber: 17, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Biểu mẫu đăng kí hoạt động Đoàn thanh niên:',
+        code: `<form action="dangki.php">\n  Họ tên: <input type="text" name="hoten" value="">\n  Email: <input type="email" name="email" value="">\n  <input type="submit" value="Đăng kí">\n</form>`,
+        statements: [
+          { text: 'Biểu mẫu này có hai ô nhập dữ liệu và một nút gửi dữ liệu.', answer: true, explanation: 'Gồm hoten, email và nút submit.' },
+          { text: 'Giá trị của thuộc tính value của hai ô nhập dữ liệu không được để trống.', answer: false, explanation: 'value="" được phép để trống để người dùng tự nhập.' },
+          { text: 'Nếu nhập dữ liệu và nhấn nút Đăng kí thì dữ liệu được gửi đến trang dangki.php.', answer: true, explanation: 'action="dangki.php" xác định trang nhận dữ liệu.' },
+          { text: 'Để chỉ chọn 1 trong 2 hoạt động, chèn 2 dòng: name="optvannghe" và name="optthethao".', answer: false, explanation: '2 nút radio phải dùng CHUNG thuộc tính name thì mới chỉ chọn được 1 trong 2.' }
+        ]
+      },
+      {
+        id: 118, tfNumber: 18, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<img src="assets/product.jpg" alt="Sản phẩm mới" width="300" height="250">`,
+        statements: [
+          { text: 'Nếu ảnh không hiển thị, trình duyệt sẽ hiện dòng chữ “Sản phẩm mới”.', answer: true, explanation: 'Thuộc tính alt cung cấp văn bản thay thế.' },
+          { text: 'Ảnh được hiển thị có kích thước 300px × 250px.', answer: true, explanation: 'width="300" height="250" tính theo đơn vị pixel.' },
+          { text: 'Có thể thay thế thẻ img bằng thẻ image.', answer: false, explanation: 'Thẻ HTML chuẩn duy nhất là <img>.' },
+          { text: 'Thư mục "assets" nằm trong thư mục chứa tệp HTML.', answer: true, explanation: 'Đường dẫn tương đối assets/product.jpg trỏ vào thư mục con assets.' }
+        ]
+      },
+      {
+        id: 119, tfNumber: 19, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<video src="lesson.mp4" controls autoplay>\n  Trình duyệt không hỗ trợ phát video này.\n</video>`,
+        statements: [
+          { text: 'Video sẽ được phát tự động khi học sinh truy cập trang web.', answer: true, explanation: 'Có thuộc tính autoplay.' },
+          { text: 'Dòng chữ "Trình duyệt không hỗ trợ phát video này" sẽ hiển thị nếu trình duyệt không hỗ trợ thẻ <video>.', answer: true, explanation: 'Nội dung dự phòng bên trong thẻ <video>.' },
+          { text: 'Học sinh có thể tạm dừng và tua lại video nhờ thuộc tính controls.', answer: true, explanation: 'controls cung cấp thanh điều khiển phát.' },
+          { text: 'Nếu video không được tải thành công, thuộc tính controls sẽ không hoạt động.', answer: true, explanation: 'Không có dữ liệu video nên các nút điều khiển không phát được.' }
+        ]
+      },
+      {
+        id: 120, tfNumber: 20, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Cho đoạn mã HTML sau:',
+        code: `<nav>\n  <a href="home.html">Trang chủ</a> |\n  <a href="about.html">Giới thiệu</a> |\n  <a href="contact.html">Liên hệ</a>\n</nav>`,
+        statements: [
+          { text: 'Thẻ <nav> được sử dụng để chứa các liên kết điều hướng trên trang web.', answer: true, explanation: '<nav> là thẻ ngữ nghĩa cho thanh điều hướng.' },
+          { text: 'Cả ba liên kết đều nằm trên cùng một hàng.', answer: true, explanation: 'Thẻ <a> là phần tử inline nên mặc định nằm cùng hàng.' },
+          { text: 'Thuộc tính href trong thẻ <a> giúp liên kết tới một tệp HTML khác.', answer: true, explanation: 'href xác định địa chỉ đích của liên kết.' },
+          { text: 'Nếu bỏ kí tự “|”, trang web sẽ bị lỗi không hiển thị.', answer: false, explanation: 'Dấu “|” chỉ là văn bản phân cách, bỏ đi không gây lỗi.' }
+        ]
+      },
+      {
+        id: 121, tfNumber: 21, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Thông hiểu',
+        question: 'Trong giờ thực hành, giáo viên trình chiếu đoạn mã sau:',
+        code: `<body>\n  <p style="color: red; background-color: yellow; padding: 10px; font-size: 18px; font-weight: bold; text-align: center;">\n    Học đi đôi với hành.\n  </p>\n</body>`,
+        statements: [
+          { text: 'Thuộc tính color dùng để thiết lập màu chữ.', answer: true, explanation: 'color quy định màu sắc văn bản.' },
+          { text: 'Thuộc tính background-color trong đoạn mã trên thiết lập màu nền cho toàn bộ trang web (thẻ <body>).', answer: false, explanation: 'Style được đặt trên thẻ <p> nên chỉ tô màu nền cho thẻ <p>.' },
+          { text: 'Định dạng color: red có ý nghĩa là thiết lập màu nền của chữ là màu đỏ.', answer: false, explanation: 'color: red là màu chữ đỏ, không phải màu nền.' },
+          { text: 'Sau khi thực thi đoạn mã trên thì dòng chữ “Học đi đôi với hành.” có màu đỏ, màu nền là màu vàng.', answer: true, explanation: 'Đúng theo color: red và background-color: yellow.' }
+        ]
+      },
+      {
+        id: 122, tfNumber: 22, part: 'tf', lesson: 'Phần 2: Đúng/Sai', level: 'Vận dụng',
+        question: 'Minh sử dụng thẻ <div> và <span> để thiết kế bố cục trang web giới thiệu sản phẩm nhưng bị lệch:',
+        statements: [
+          { text: 'Phần tử <div> mà Minh sử dụng là một phần tử khối, có thể giúp chia vùng bố cục trên trang web.', answer: true, explanation: '<div> là phần tử khối chuẩn để phân vùng bố cục.' },
+          { text: 'Phần tử nội tuyến như <span> có thể chứa các phần tử khối như <div> bên trong để định dạng linh hoạt.', answer: false, explanation: 'Theo chuẩn HTML, phần tử nội tuyến không được chứa phần tử khối.' },
+          { text: 'Một trong những lí do khiến bố cục bị lệch có thể là do Minh dùng phần tử nội tuyến để chứa các phần tử lớn hơn như hình ảnh và bảng.', answer: true, explanation: 'Đặt sai cấu trúc block/inline dễ gây vỡ bố cục.' },
+          { text: 'Để sửa lỗi bố cục, Minh nên kiểm tra xem mình đã dùng phần tử khối cho bố cục chính và phần tử nội tuyến cho văn bản ngắn hay chưa.', answer: true, explanation: 'Đây là nguyên tắc đúng khi xây dựng layout HTML.' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI (STATE & LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY_BANK = 'tinhoc12_hk1_bank_v1';
+    const STORAGE_KEY_PROGRESS = 'tinhoc12_hk1_progress_v1';
+
+    let questionBank = [];      // Danh sách câu hỏi gốc (có thể thêm/xóa)
+    let displayQuestions = [];  // Danh sách đang hiển thị (có thể đã đảo)
+    let mode = 'practice';      // 'practice' | 'exam'
+    let partFilter = 'all';     // 'all' | 'mcq' | 'tf'
+    let showTags = true;
+    let examSubmitted = false;
+
+    // Lưu câu trả lời người dùng:
+    // MCQ: answers[id] = optionIndex (0-3)
+    // TF:  tfAnswers[id] = { [stmtOrigIndex]: true/false }
+    let mcqAnswers = {};
+    let tfAnswers = {};
+
+    // Đồng hồ thi thử
+    let examDurationMinutes = 45;
+    let examSecondsLeft = 45 * 60;
+    let examTimerInterval = null;
+
+    // =========================================================================
+    // 3. KHỞI TẠO
+    // =========================================================================
+    function init() {
+      loadBankFromStorage();
+      loadProgressFromStorage();
+      cloneDisplayFromBank();
+      updatePartCounts();
+      renderAll();
+    }
+
+    function loadBankFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_BANK);
+        if (saved) {
+          questionBank = JSON.parse(saved);
+        } else {
+          questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+        }
+      } catch (e) {
+        questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      }
+    }
+
+    function saveBankToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_BANK, JSON.stringify(questionBank));
+      } catch (e) {}
+    }
+
+    function loadProgressFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          mcqAnswers = parsed.mcqAnswers || {};
+          tfAnswers = parsed.tfAnswers || {};
+        }
+      } catch (e) {}
+    }
+
+    function saveProgressToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify({ mcqAnswers, tfAnswers }));
+      } catch (e) {}
+    }
+
+    function cloneDisplayFromBank() {
+      displayQuestions = questionBank.map(q => {
+        if (q.part === 'mcq') {
+          return {
+            ...q,
+            optOrder: q.options.map((_, i) => i) // thứ tự gốc 0,1,2,3
+          };
+        } else {
+          return {
+            ...q,
+            stmtOrder: q.statements.map((_, i) => i) // thứ tự gốc 0,1,2,3
+          };
+        }
+      });
+    }
+
+    function updatePartCounts() {
+      const mcqCount = questionBank.filter(q => q.part === 'mcq').length;
+      const tfCount = questionBank.filter(q => q.part === 'tf').length;
+      document.getElementById('countAll').textContent = mcqCount + tfCount;
+      document.getElementById('countMcq').textContent = mcqCount;
+      document.getElementById('countTf').textContent = tfCount;
+    }
+
+    // =========================================================================
+    // 4. TIỆN ÍCH (ESCAPE HTML, TOAST, SHUFFLE)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = 'fa-circle-info') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      box.querySelector('i').className = `fa-solid ${icon} text-brand-400`;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // =========================================================================
+    // 5. CHUYỂN CHẾ ĐỘ (LUYỆN TẬP / THI THỬ)
+    // =========================================================================
+    function setMode(newMode) {
+      mode = newMode;
+      const btnP = document.getElementById('btnModePractice');
+      const btnE = document.getElementById('btnModeExam');
+      const timerBar = document.getElementById('examTimerBar');
+      const durationSel = document.getElementById('examDurationSelect');
+      const bottomSubmit = document.getElementById('examSubmitBottomWrap');
+      const resultBanner = document.getElementById('examResultBanner');
+
+      if (mode === 'practice') {
+        stopTimer();
+        btnP.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-brand-700 shadow-sm';
+        btnE.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        timerBar.classList.add('hidden');
+        timerBar.classList.remove('flex');
+        durationSel.classList.add('hidden');
+        bottomSubmit.classList.add('hidden');
+        resultBanner.classList.add('hidden');
+        showToast('Đã chuyển sang chế độ Luyện tập', 'fa-book-open');
+      } else {
+        examSubmitted = false;
+        btnE.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-white text-amber-700 shadow-sm';
+        btnP.className = 'px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900';
+        timerBar.classList.remove('hidden');
+        timerBar.classList.add('flex');
+        durationSel.classList.remove('hidden');
+        bottomSubmit.classList.remove('hidden');
+        resultBanner.classList.add('hidden');
+        document.getElementById('btnExamSubmitTop').classList.remove('hidden');
+        startTimer();
+        showToast('Bắt đầu Thi thử tính giờ! Đáp án đã được ẩn.', 'fa-stopwatch');
+      }
+      renderAll();
+    }
+
+    function updateExamDuration() {
+      examDurationMinutes = parseInt(document.getElementById('examDurationSelect').value, 10) || 45;
+      if (mode === 'exam' && !examSubmitted) {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      examSecondsLeft = examDurationMinutes * 60;
+      updateTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          stopTimer();
+          showToast('Hết giờ! Hệ thống tự động nộp bài.', 'fa-bell');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const s = Math.max(0, examSecondsLeft) % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (examSecondsLeft <= 60) {
+        el.classList.add('text-rose-600');
+      } else {
+        el.classList.remove('text-rose-600');
+      }
+    }
+
+    function submitExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      stopTimer();
+      document.getElementById('btnExamSubmitTop').classList.add('hidden');
+      document.getElementById('examSubmitBottomWrap').classList.add('hidden');
+
+      // Tính điểm thang 10 (5 điểm 4MCQ + 5 điểm TF)
+      const mcqList = questionBank.filter(q => q.part === 'mcq');
+      const tfList = questionBank.filter(q => q.part === 'tf');
+
+      let mcqCorrect = 0;
+      mcqList.forEach(q => {
+        if (mcqAnswers[q.id] === q.answer) mcqCorrect++;
+      });
+
+      let tfTotalStmts = 0;
+      let tfCorrectStmts = 0;
+      tfList.forEach(q => {
+        const ansObj = tfAnswers[q.id] || {};
+        q.statements.forEach((st, idx) => {
+          tfTotalStmts++;
+          if (ansObj[idx] === st.answer) tfCorrectStmts++;
+        });
+      });
+
+      const mcqScore = mcqList.length > 0 ? (mcqCorrect / mcqList.length) * 5 : 0;
+      const tfScore = tfTotalStmts > 0 ? (tfCorrectStmts / tfTotalStmts) * 5 : 0;
+      const totalScore = mcqScore + tfScore;
+
+      const usedSec = Math.max(0, examDurationMinutes * 60 - examSecondsLeft);
+      const um = Math.floor(usedSec / 60);
+      const us = usedSec % 60;
+
+      document.getElementById('resTotalScore').textContent = totalScore.toFixed(2);
+      document.getElementById('resMcqScore').textContent = mcqScore.toFixed(2);
+      document.getElementById('resTfScore').textContent = tfScore.toFixed(2);
+      document.getElementById('resTimeUsed').textContent = `${String(um).padStart(2, '0')}:${String(us).padStart(2, '0')}`;
+      document.getElementById('resSummaryText').textContent = `4MCQ đúng ${mcqCorrect}/${mcqList.length} câu • Đúng/Sai đúng ${tfCorrectStmts}/${tfTotalStmts} ý. Xem chi tiết bên dưới!`;
+      document.getElementById('examResultBanner').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function retakeExam() {
+      mcqAnswers = {};
+      tfAnswers = {};
+      saveProgressToStorage();
+      examSubmitted = false;
+      document.getElementById('examResultBanner').classList.add('hidden');
+      document.getElementById('btnExamSubmitTop').classList.remove('hidden');
+      document.getElementById('examSubmitBottomWrap').classList.remove('hidden');
+      startTimer();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. LỌC, TÌM KIẾM, ĐẢO ĐỀ & ẨN TAG
+    // =========================================================================
+    function setPartFilter(part) {
+      partFilter = part;
+      const map = { all: 'partBtnAll', mcq: 'partBtnMcq', tf: 'partBtnTf' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (k === part) {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition bg-brand-600 text-white shadow-sm';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const val = document.getElementById('searchInput').value.trim();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderAll();
+    }
+
+    function getFilteredQuestions() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const lesson = document.getElementById('lessonSelect').value;
+
+      return displayQuestions.filter(q => {
+        if (partFilter !== 'all' && q.part !== partFilter) return false;
+        if (lesson !== 'all' && q.lesson !== lesson) return false;
+        if (!keyword) return true;
+
+        const inQ = (q.question || '').toLowerCase().includes(keyword);
+        const inCode = (q.code || '').toLowerCase().includes(keyword);
+        const inLesson = (q.lesson || '').toLowerCase().includes(keyword);
+        let inOpts = false;
+        if (q.part === 'mcq') {
+          inOpts = q.options.some(o => o.toLowerCase().includes(keyword));
+        } else {
+          inOpts = q.statements.some(s => s.text.toLowerCase().includes(keyword));
+        }
+        return inQ || inCode || inLesson || inOpts;
+      });
+    }
+
+    function shuffleQuestionsAndOptions() {
+      const mcqs = shuffleArray(displayQuestions.filter(q => q.part === 'mcq')).map(q => ({
+        ...q,
+        optOrder: shuffleArray(q.optOrder)
+      }));
+      const tfs = shuffleArray(displayQuestions.filter(q => q.part === 'tf')).map(q => ({
+        ...q,
+        stmtOrder: shuffleArray(q.stmtOrder)
+      }));
+      displayQuestions = [...mcqs, ...tfs];
+      renderAll();
+      showToast('Đã đảo thứ tự câu hỏi, đáp án 4MCQ & các ý Đúng/Sai!', 'fa-shuffle');
+    }
+
+    function resetOrderAndProgress() {
+      mcqAnswers = {};
+      tfAnswers = {};
+      saveProgressToStorage();
+      cloneDisplayFromBank();
+      if (mode === 'exam') {
+        examSubmitted = false;
+        document.getElementById('examResultBanner').classList.add('hidden');
+        document.getElementById('btnExamSubmitTop').classList.remove('hidden');
+        document.getElementById('examSubmitBottomWrap').classList.remove('hidden');
+        startTimer();
+      }
+      renderAll();
+      showToast('Đã khôi phục thứ tự gốc và xóa bài làm cũ!', 'fa-rotate-left');
+    }
+
+    function toggleTags() {
+      showTags = !showTags;
+      document.getElementById('toggleTagsText').textContent = showTags ? 'Ẩn Tag' : 'Hiện Tag';
+      const btn = document.getElementById('btnToggleTags');
+      btn.className = showTags
+        ? 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition flex items-center gap-1.5'
+        : 'px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 transition flex items-center gap-1.5';
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function selectMcqOption(qId, origOptIdx) {
+      if (mode === 'exam' && examSubmitted) return;
+      mcqAnswers[qId] = origOptIdx;
+      saveProgressToStorage();
+      renderAll();
+    }
+
+    function selectTfStatement(qId, origStmtIdx, value) {
+      if (mode === 'exam' && examSubmitted) return;
+      if (!tfAnswers[qId]) tfAnswers[qId] = {};
+      tfAnswers[qId][origStmtIdx] = value;
+      saveProgressToStorage();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. RENDER GIAO DIỆN CHÍNH & BẢNG CÂU HỎI
+    // =========================================================================
+    function renderAll() {
+      const list = getFilteredQuestions();
+      renderQuestions(list);
+      renderNavigator(list, 'navigatorDesktop');
+      renderNavigator(list, 'navigatorMobile');
+      updateStats(list);
+    }
+
+    function levelBadgeClass(level) {
+      if (level === 'Nhận biết') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (level === 'Thông hiểu') return 'bg-amber-50 text-amber-700 border-amber-200';
+      return 'bg-purple-50 text-purple-700 border-purple-200';
+    }
+
+    function renderQuestions(list) {
+      const container = document.getElementById('questionsContainer');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
+            <p class="font-semibold text-slate-700">Không tìm thấy câu hỏi phù hợp</p>
+            <p class="text-xs mt-1">Hãy thử xóa bộ lọc hoặc tìm bằng từ khóa khác.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      let renderedMcqHeader = false;
+      let renderedTfHeader = false;
+
+      list.forEach((q, idx) => {
+        if (q.part === 'mcq' && !renderedMcqHeader) {
+          renderedMcqHeader = true;
+          html += `
+            <div class="flex items-center gap-2 pt-1">
+              <span class="h-6 w-1.5 rounded-full bg-brand-600"></span>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-800 uppercase tracking-wide">
+                Phần 1: Trắc nghiệm 1 đáp án (4MCQ)
+              </h2>
+            </div>
+          `;
+        }
+        if (q.part === 'tf' && !renderedTfHeader) {
+          renderedTfHeader = true;
+          html += `
+            <div class="flex items-center gap-2 pt-4">
+              <span class="h-6 w-1.5 rounded-full bg-indigo-600"></span>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-800 uppercase tracking-wide">
+                Phần 2: Trắc nghiệm Đúng / Sai (TF)
+              </h2>
+            </div>
+          `;
+        }
+
+        if (q.part === 'mcq') {
+          html += buildMcqCard(q, idx);
+        } else {
+          html += buildTfCard(q, idx);
+        }
+      });
+
+      container.innerHTML = html;
+    }
+
+    function buildMcqCard(q) {
+      const userChoice = mcqAnswers[q.id];
+      const isAnswered = userChoice !== undefined;
+      const showResult = (mode === 'practice' && isAnswered) || (mode === 'exam' && examSubmitted);
+      const isCorrect = isAnswered && userChoice === q.answer;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let cardBorder = 'border-slate-200';
+      if (showResult && isAnswered) {
+        cardBorder = isCorrect ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-rose-300 ring-1 ring-rose-200';
+      }
+
+      const tagsHtml = showTags ? `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(q.lesson)}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${levelBadgeClass(q.level)}">${escapeHtml(q.level)}</span>
+        </div>
+      ` : '';
+
+      const optionsHtml = q.optOrder.map((origIdx, dispIdx) => {
+        const optText = q.options[origIdx];
+        const isThisSelected = userChoice === origIdx;
+        const isThisCorrect = origIdx === q.answer;
+
+        let btnClass = 'bg-slate-50 hover:bg-blue-50 border-slate-200 text-slate-800';
+        let labelBadge = 'bg-white border-slate-300 text-slate-700';
+        let textHighlight = '';
+        let statusIcon = '';
+
+        if (showResult) {
+          if (isThisCorrect) {
+            btnClass = 'bg-emerald-50 border-emerald-400 text-emerald-950';
+            labelBadge = 'bg-emerald-600 border-emerald-600 text-white';
+            textHighlight = 'correct-answer-highlight';
+            statusIcon = '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto shrink-0"></i>';
+          } else if (isThisSelected && !isThisCorrect) {
+            btnClass = 'bg-rose-50 border-rose-400 text-rose-900';
+            labelBadge = 'bg-rose-600 border-rose-600 text-white';
+            statusIcon = '<i class="fa-solid fa-circle-xmark text-rose-600 ml-auto shrink-0"></i>';
+          }
+        } else if (isThisSelected) {
+          btnClass = 'bg-brand-50 border-brand-500 text-brand-900 ring-1 ring-brand-400';
+          labelBadge = 'bg-brand-600 border-brand-600 text-white';
+        }
+
+        return `
+          <button type="button" onclick="selectMcqOption(${q.id}, ${origIdx})" class="w-full text-left px-3 py-2.5 rounded-xl border transition flex items-start gap-2.5 ${btnClass}">
+            <span class="w-6 h-6 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${labelBadge}">
+              ${letters[dispIdx]}
+            </span>
+            <span class="text-xs sm:text-sm font-medium break-words min-w-0 flex-1 ${textHighlight}">${escapeHtml(optText)}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      const expHtml = showResult ? `
+        <div class="mt-3 p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-slate-700">
+          <div class="font-bold text-brand-800 mb-0.5 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-500"></i> Giải thích:
+          </div>
+          <p>${escapeHtml(q.explanation)}</p>
+        </div>
+      ` : '';
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-sm transition">
+          <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-brand-600 text-white text-xs font-bold">Câu ${q.id}</span>
+            </div>
+            ${tagsHtml}
+          </div>
+          <div class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-relaxed mb-3">
+            ${escapeHtml(q.question)}
+          </div>
+          ${q.code ? `<pre class="code-block"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            ${optionsHtml}
+          </div>
+          ${expHtml}
+        </article>
+      `;
+    }
+
+    function buildTfCard(q) {
+      const userObj = tfAnswers[q.id] || {};
+      const answeredCount = q.statements.filter((_, i) => userObj[i] !== undefined).length;
+      const isAll4Answered = answeredCount === q.statements.length;
+      // Bắt buộc chọn đủ 4 ý mới chấm ở Practice Mode!
+      const showResult = (mode === 'practice' && isAll4Answered) || (mode === 'exam' && examSubmitted);
+
+      let correctCount = 0;
+      q.statements.forEach((st, i) => {
+        if (userObj[i] === st.answer) correctCount++;
+      });
+
+      const letters = ['a', 'b', 'c', 'd'];
+
+      let cardBorder = 'border-slate-200';
+      if (showResult) {
+        cardBorder = correctCount === 4
+          ? 'border-emerald-300 ring-1 ring-emerald-200'
+          : (correctCount >= 2 ? 'border-amber-300' : 'border-rose-300');
+      } else if (answeredCount > 0 && mode === 'practice') {
+        cardBorder = 'border-amber-300';
+      }
+
+      const tagsHtml = showTags ? `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${escapeHtml(q.lesson)}</span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${levelBadgeClass(q.level)}">${escapeHtml(q.level)}</span>
+        </div>
+      ` : '';
+
+      const progressBadge = mode === 'practice' && !isAll4Answered ? `
+        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${answeredCount > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
+          Đã chọn ${answeredCount}/4 ý (chọn đủ 4 ý để chấm điểm)
+        </span>
+      ` : (showResult ? `
+        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${correctCount === 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">
+          Đúng ${correctCount}/4 ý
+        </span>
+      ` : '');
+
+      const stmtsHtml = q.stmtOrder.map((origIdx, dispIdx) => {
+        const st = q.statements[origIdx];
+        const uVal = userObj[origIdx]; // true | false | undefined
+        const isCorrect = uVal === st.answer;
+
+        const trueBtnBase = 'px-3 py-1 rounded-lg text-xs font-bold border transition';
+        const falseBtnBase = 'px-3 py-1 rounded-lg text-xs font-bold border transition';
+
+        let trueClass = `${trueBtnBase} bg-white border-slate-300 text-slate-600 hover:bg-slate-100`;
+        let falseClass = `${falseBtnBase} bg-white border-slate-300 text-slate-600 hover:bg-slate-100`;
+        let rowBg = 'bg-slate-50 border-slate-200';
+        let trueTextClass = '';
+        let falseTextClass = '';
+
+        if (uVal === true) trueClass = `${trueBtnBase} bg-brand-600 border-brand-600 text-white`;
+        if (uVal === false) falseClass = `${falseBtnBase} bg-brand-600 border-brand-600 text-white`;
+
+        if (showResult) {
+          rowBg = isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200';
+          if (st.answer === true) {
+            trueClass = `${trueBtnBase} bg-emerald-600 border-emerald-600 text-white`;
+            trueTextClass = 'correct-answer-highlight';
+          } else {
+            falseClass = `${falseBtnBase} bg-emerald-600 border-emerald-600 text-white`;
+            falseTextClass = 'correct-answer-highlight';
+          }
+          if (uVal === true && st.answer === false) {
+            trueClass = `${trueBtnBase} bg-rose-600 border-rose-600 text-white`;
+          }
+          if (uVal === false && st.answer === true) {
+            falseClass = `${falseBtnBase} bg-rose-600 border-rose-600 text-white`;
+          }
+        }
+
+        const stmtExp = showResult ? `
+          <div class="mt-2 text-xs text-slate-700 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1.5">
+            <span class="font-bold ${st.answer ? 'text-emerald-700' : 'text-rose-700'} correct-answer-highlight">
+              Đáp án: ${st.answer ? 'ĐÚNG' : 'SAI'}
+            </span>
+            — ${escapeHtml(st.explanation)}
+          </div>
+        ` : '';
+
+        return `
+          <div class="p-3 rounded-xl border ${rowBg}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div class="text-xs sm:text-sm text-slate-800 flex-1 min-w-0">
+                <span class="font-bold text-indigo-700 mr-1">${letters[dispIdx]})</span>
+                <span>${escapeHtml(st.text)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="selectTfStatement(${q.id}, ${origIdx}, true)" class="${trueClass}">
+                  <span class="${trueTextClass}">Đúng</span>
+                </button>
+                <button type="button" onclick="selectTfStatement(${q.id}, ${origIdx}, false)" class="${falseClass}">
+                  <span class="${falseTextClass}">Sai</span>
+                </button>
+              </div>
+            </div>
+            ${stmtExp}
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-sm transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">TF ${q.tfNumber}</span>
+              ${progressBadge}
+            </div>
+            ${tagsHtml}
+          </div>
+          <div class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-relaxed mb-2">
+            ${escapeHtml(q.question)}
+          </div>
+          ${q.code ? `<pre class="code-block"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+          <div class="space-y-2.5 mt-3">
+            ${stmtsHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 9. RENDER BẢNG ĐIỀU HƯỚNG CÂU HỎI (PC & MOBILE)
+    // =========================================================================
+    function renderNavigator(list, containerId) {
+      const container = document.getElementById(containerId);
+      const mcqs = list.filter(q => q.part === 'mcq');
+      const tfs = list.filter(q => q.part === 'tf');
+
+      document.getElementById('navBadgeCount').textContent = `${list.length} câu`;
+
+      let html = '';
+
+      if (mcqs.length > 0) {
+        html += `<div>
+          <div class="text-[11px] font-bold text-slate-500 uppercase mb-1.5">Phần 1: 4MCQ (${mcqs.length})</div>
+          <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-1.5">
+            ${mcqs.map(q => {
+              const u = mcqAnswers[q.id];
+              let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+              if (u !== undefined) {
+                if (mode === 'exam' && !examSubmitted) {
+                  cls = 'bg-brand-600 text-white border-brand-600';
+                } else {
+                  cls = u === q.answer
+                    ? 'bg-emerald-500 text-white border-emerald-600'
+                    : 'bg-rose-500 text-white border-rose-600';
+                }
+              }
+              return `<button onclick="jumpToQuestion(${q.id})" class="h-8 rounded-lg text-xs font-bold border transition ${cls}">${q.id}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      if (tfs.length > 0) {
+        html += `<div>
+          <div class="text-[11px] font-bold text-slate-500 uppercase mb-1.5">Phần 2: Đúng/Sai (${tfs.length})</div>
+          <div class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-1.5">
+            ${tfs.map(q => {
+              const uObj = tfAnswers[q.id] || {};
+              const cnt = q.statements.filter((_, i) => uObj[i] !== undefined).length;
+              let cls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+              if (cnt > 0 && cnt < 4) {
+                cls = (mode === 'exam' && !examSubmitted)
+                  ? 'bg-brand-200 text-brand-900 border-brand-400'
+                  : 'bg-amber-100 text-amber-800 border-amber-400';
+              } else if (cnt === 4) {
+                if (mode === 'exam' && !examSubmitted) {
+                  cls = 'bg-brand-600 text-white border-brand-600';
+                } else {
+                  const allOk = q.statements.every((st, i) => uObj[i] === st.answer);
+                  cls = allOk
+                    ? 'bg-emerald-500 text-white border-emerald-600'
+                    : 'bg-rose-500 text-white border-rose-600';
+                }
+              }
+              return `<button onclick="jumpToQuestion(${q.id})" class="h-8 rounded-lg text-xs font-bold border transition ${cls}">T${q.tfNumber}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      container.innerHTML = html || '<p class="text-xs text-slate-400 text-center py-4">Không có câu hỏi nào</p>';
+    }
+
+    function jumpToQuestion(qId) {
+      closeMobileDrawer();
+      const el = document.getElementById(`q-card-${qId}`);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        el.classList.remove('flash-highlight');
+        void el.offsetWidth;
+        el.classList.add('flash-highlight');
+      }
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('mobileDrawerOverlay').classList.remove('hidden');
+    }
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawerOverlay').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 10. CẬP NHẬT THỐNG KÊ
+    // =========================================================================
+    function updateStats(list) {
+      let done = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      list.forEach(q => {
+        if (q.part === 'mcq') {
+          if (mcqAnswers[q.id] !== undefined) {
+            done++;
+            if (mcqAnswers[q.id] === q.answer) correct++;
+            else wrong++;
+          }
+        } else {
+          const uObj = tfAnswers[q.id] || {};
+          const cnt = q.statements.filter((_, i) => uObj[i] !== undefined).length;
+          if (cnt === 4) {
+            done++;
+            const allOk = q.statements.every((st, i) => uObj[i] === st.answer);
+            if (allOk) correct++;
+            else wrong++;
+          }
+        }
+      });
+
+      const total = list.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('statShowing').textContent = total;
+      document.getElementById('statDone').textContent = done;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+
+      const hideScore = mode === 'exam' && !examSubmitted;
+      document.getElementById('statCorrectWrap').classList.toggle('hidden', hideScore);
+      document.getElementById('statWrongWrap').classList.toggle('hidden', hideScore);
+    }
+
+    // =========================================================================
+    // 11. MODAL QUẢN LÝ CÂU HỎI (CRUD LOCALSTORAGE)
+    // =========================================================================
+    function openManagerModal() {
+      document.getElementById('managerModal').classList.remove('hidden');
+      renderManagerTable();
+    }
+    function closeManagerModal() {
+      document.getElementById('managerModal').classList.add('hidden');
+    }
+    function toggleAddForm() {
+      document.getElementById('addQuestionForm').classList.toggle('hidden');
+    }
+
+    function renderManagerTable() {
+      const kw = document.getElementById('mgrSearch').value.trim().toLowerCase();
+      const les = document.getElementById('mgrLessonFilter').value;
+      const tbody = document.getElementById('managerTableBody');
+
+      const filtered = questionBank.filter(q => {
+        if (les !== 'all' && q.lesson !== les) return false;
+        if (!kw) return true;
+        return (q.question || '').toLowerCase().includes(kw) || (q.lesson || '').toLowerCase().includes(kw);
+      });
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const tfLetters = ['a', 'b', 'c', 'd'];
+
+      tbody.innerHTML = filtered.map(q => {
+        let ansSummary = '';
+        if (q.part === 'mcq') {
+          ansSummary = `<div class="mt-1 text-emerald-700"><span class="correct-answer-highlight">${letters[q.answer]}. ${escapeHtml(q.options[q.answer])}</span></div>`;
+        } else {
+          ansSummary = `<div class="mt-1 space-y-0.5 text-[11px] text-emerald-800">${
+            q.statements.map((s, i) => `<div><span class="correct-answer-highlight">${tfLetters[i]}) ${s.answer ? 'Đúng' : 'Sai'}</span>: ${escapeHtml(s.text)}</div>`).join('')
+          }</div>`;
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 align-top">
+            <td class="p-2.5 font-bold text-slate-600">${q.part === 'mcq' ? q.id : 'TF ' + q.tfNumber}</td>
+            <td class="p-2.5">
+              <div class="font-semibold text-slate-800">${escapeHtml(q.lesson)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(q.level)}</div>
+            </td>
+            <td class="p-2.5">
+              <div class="font-medium text-slate-900">${escapeHtml(q.question)}</div>
+              ${ansSummary}
+            </td>
+            <td class="p-2.5 text-center">
+              <button onclick="deleteQuestion(${q.id})" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50" title="Xóa câu hỏi">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="4" class="p-6 text-center text-slate-400">Không có dữ liệu</td></tr>';
+    }
+
+    function saveNewQuestion() {
+      const lesson = document.getElementById('newLesson').value;
+      const level = document.getElementById('newLevel').value;
+      const answer = parseInt(document.getElementById('newCorrect').value, 10);
+      const question = document.getElementById('newQText').value.trim();
+      const opts = [
+        document.getElementById('newOpt0').value.trim(),
+        document.getElementById('newOpt1').value.trim(),
+        document.getElementById('newOpt2').value.trim(),
+        document.getElementById('newOpt3').value.trim()
+      ];
+      const explanation = document.getElementById('newExp').value.trim() || 'Câu hỏi được thêm bởi người dùng.';
+
+      if (!question || opts.some(o => !o)) {
+        showToast('Vui lòng nhập đầy đủ câu hỏi và 4 đáp án!', 'fa-triangle-exclamation');
+        return;
+      }
+
+      const maxId = questionBank.filter(q => q.part === 'mcq').reduce((m, q) => Math.max(m, q.id), 0);
+      const newQ = {
+        id: maxId + 1,
+        part: 'mcq',
+        lesson,
+        level,
+        question,
+        options: opts,
+        answer,
+        explanation
+      };
+
+      questionBank.push(newQ);
+      saveBankToStorage();
+      cloneDisplayFromBank();
+      updatePartCounts();
+      renderManagerTable();
+      renderAll();
+
+      // Xóa form
+      document.getElementById('newQText').value = '';
+      ['newOpt0', 'newOpt1', 'newOpt2', 'newOpt3', 'newExp'].forEach(id => document.getElementById(id).value = '');
+      toggleAddForm();
+      showToast('Đã thêm câu hỏi mới vào ngân hàng!', 'fa-circle-check');
+    }
+
+    function deleteQuestion(qId) {
+      questionBank = questionBank.filter(q => q.id !== qId);
+      delete mcqAnswers[qId];
+      delete tfAnswers[qId];
+      saveBankToStorage();
+      saveProgressToStorage();
+      cloneDisplayFromBank();
+      updatePartCounts();
+      renderManagerTable();
+      renderAll();
+      showToast('Đã xóa câu hỏi.', 'fa-trash-can');
+    }
+
+    function restoreDefaultBank() {
+      questionBank = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      saveBankToStorage();
+      cloneDisplayFromBank();
+      updatePartCounts();
+      renderManagerTable();
+      renderAll();
+      showToast('Đã khôi phục ngân hàng câu hỏi gốc (99 câu)!', 'fa-rotate-left');
+    }
+
+    window.addEventListener('load', init);
+  </script>
+</body>
+</html>
